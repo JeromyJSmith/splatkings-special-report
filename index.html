@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE SPLAT KINGS FILES — Boulder News 4 Visual Investigation</title>
+  <meta name="description" content="Media-first investigative special report from Boulder News 4: all 29 forensic photographs, embedded pool party video, 11-chapter CU Boulder photo wall, interactive mouse-hover 365nm UV blacklight dry-cleaner scanner, and the $10.4M conspiracy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       BOULDER NEWS 4 INVESTIGATES — MEDIA-FIRST VISUAL JOURNALISM SYSTEM
+       ========================================================================= */
+    :root {
+      --paper: #FAF8F4;
+      --paper-alt: #F1EDE5;
+      --surface: #FFFFFF;
+      --ink: #131312;
+      --ink-secondary: #3D3C38;
+      --ink-muted: #68655E;
+      --rule: #E2DDD3;
+      --rule-strong: #C9C2B5;
+
+      --dark: #090F1B;
+      --dark-elev: #111A2C;
+      --dark-card: #17233A;
+      --dark-border: rgba(255, 255, 255, 0.12);
+      --dark-ink: #F4F2ED;
+      --dark-muted: #A4B1C6;
+
+      --crimson: #B91C1C;
+      --crimson-bright: #DC2626;
+      --gold: #D97706;
+      --gold-bright: #F59E0B;
+      --uv-cyan: #00F5D4;
+      --uv-green: #39FF14;
+      --uv-violet: #7C3AED;
+
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --max-wide: 1280px;
+      --max-mid: 1080px;
+      --measure: 64ch;
+      --r-sm: 4px;
+      --r-md: 8px;
+      --r-lg: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      text-rendering: optimizeLegibility;
+      -webkit-text-size-adjust: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.66;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font-family: var(--font-sans); cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--crimson-bright); outline-offset: 2px; }
+
+    /* =========================================================================
+       PROGRESS BAR, LIVE WIRE & STICKY MASTHEAD
+       ========================================================================= */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(19, 19, 18, 0.08);
+      z-index: 140;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold-bright) 100%);
+      transition: width 70ms linear;
+    }
+
+    .wire-strip {
+      background: var(--dark);
+      color: var(--dark-ink);
+      border-bottom: 1px solid var(--dark-border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+    }
+    .wire-inner { display: flex; align-items: center; height: 32px; }
+    .wire-badge {
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 700;
+      padding: 0 12px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      z-index: 2;
+    }
+    .live-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #fff;
+      animation: pulseDot 1.4s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    .wire-marquee { flex: 1; overflow: hidden; white-space: nowrap; }
+    .wire-track { display: inline-block; padding-left: 20px; animation: wireScroll 44s linear infinite; }
+    .wire-marquee:hover .wire-track { animation-play-state: paused; }
+    .wire-track .sep { color: var(--gold-bright); margin: 0 20px; }
+    @keyframes wireScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .masthead {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .masthead-top {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-bug {
+      display: inline-flex; align-items: stretch;
+      border: 1.5px solid var(--ink); border-radius: 3px; overflow: hidden;
+      font-family: var(--font-sans); flex-shrink: 0;
+    }
+    .brand-bug-text {
+      background: var(--surface); color: var(--ink);
+      font-size: 0.62rem; font-weight: 800; line-height: 1.05;
+      letter-spacing: 0.04em; padding: 4px 6px; text-transform: uppercase;
+    }
+    .brand-bug-num {
+      background: var(--crimson); color: #fff;
+      font-size: 1.1rem; font-weight: 900; padding: 2px 8px;
+      display: flex; align-items: center;
+    }
+    .brand-name { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; display: block; line-height: 1.1; }
+    .brand-edition { font-family: var(--font-mono); font-size: 0.64rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .masthead-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: var(--r-sm);
+      font-family: var(--font-sans); font-size: 0.76rem; font-weight: 600;
+      border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink);
+      text-decoration: none; transition: all 140ms ease;
+    }
+    .btn:hover { background: var(--paper-alt); border-color: var(--ink-muted); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .btn-primary:hover { background: #991B1B; border-color: #991B1B; }
+    .btn-uv { background: var(--uv-violet); border-color: var(--uv-violet); color: #fff; }
+    .btn-uv:hover { background: #6D28D9; border-color: #6D28D9; }
+    .btn-dark { background: var(--dark); border-color: var(--dark); color: #fff; }
+    .btn-dark:hover { background: #1A2842; border-color: #1A2842; }
+
+    .chapter-rail {
+      border-top: 1px solid var(--rule);
+      background: rgba(241, 237, 229, 0.78);
+    }
+    .chapter-rail-inner {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 6px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; overflow-x: auto; scrollbar-width: none;
+      font-family: var(--font-sans); font-size: 0.72rem;
+    }
+    .chapter-rail-inner::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      text-decoration: none; color: var(--ink-muted); font-weight: 600;
+      white-space: nowrap; padding: 3px 0; border-bottom: 2px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .chapter-link:hover, .chapter-link.active { color: var(--ink); border-bottom-color: var(--crimson); }
+    .chapter-link .num { font-family: var(--font-mono); font-size: 0.66rem; color: var(--crimson); margin-right: 4px; font-weight: 700; }
+
+    /* =========================================================================
+       CINEMATIC MEDIA-FIRST HERO
+       ========================================================================= */
+    .hero {
+      background: var(--dark);
+      color: var(--dark-ink);
+      padding: clamp(2rem, 3.8vw, 3.2rem) 24px 2.5rem;
+      border-bottom: 3px solid var(--crimson);
+    }
+    .hero-inner {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.35fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .kicker-row {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+      margin-bottom: 0.9rem;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.11em; text-transform: uppercase; color: var(--gold-bright);
+    }
+    .kicker-pill {
+      background: var(--crimson); color: #fff; padding: 3px 9px; border-radius: 2px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4vw, 3.55rem);
+      font-weight: 800; line-height: 1.06; letter-spacing: -0.025em;
+      margin: 0 0 1rem; color: #fff; text-wrap: balance;
+    }
+    .hero-deck {
+      font-family: var(--font-sans);
+      font-size: 0.98rem; line-height: 1.58; color: #D3DBE8;
+      margin: 0 0 1.4rem;
+    }
+    .hero-byline {
+      font-family: var(--font-sans); font-size: 0.8rem; color: var(--dark-muted);
+      padding-top: 14px; border-top: 1px solid var(--dark-border);
+      display: flex; flex-wrap: wrap; gap: 6px 16px;
+    }
+    .hero-byline strong { color: #fff; }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 10px; margin-top: 18px;
+    }
+    .hero-stat {
+      background: var(--dark-elev);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+    }
+    .hero-stat .k {
+      font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--dark-muted);
+    }
+    .hero-stat .v {
+      font-family: var(--font-sans); font-size: 1.1rem; font-weight: 800;
+      color: #fff; font-variant-numeric: tabular-nums; margin-top: 2px;
+    }
+    .hero-stat .v.red { color: #F87171; }
+    .hero-stat .v.gold { color: var(--gold-bright); }
+
+    .hero figcaption { color: var(--dark-muted); }
+    .hero figcaption strong { color: #fff; }
+    .hero-media-frame {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.75);
+      cursor: zoom-in;
+      background: #05080F;
+    }
+    .hero-media-frame img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      transition: transform 350ms ease;
+    }
+    .hero-media-frame:hover img { transform: scale(1.018); }
+
+    /* Visual Story Strip (Quick visual chapter thumbnails inside hero) */
+    .visual-toc {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--dark-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .vtoc-card {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--dark-elev); border: 1px solid var(--dark-border);
+      border-radius: var(--r-md); padding: 7px; text-decoration: none;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .vtoc-card:hover { border-color: var(--gold-bright); background: var(--dark-card); }
+    .vtoc-card img {
+      width: 54px; height: 42px; object-fit: cover; border-radius: 4px; flex-shrink: 0;
+    }
+    .vtoc-meta { min-width: 0; font-family: var(--font-sans); }
+    .vtoc-kicker {
+      font-family: var(--font-mono); font-size: 0.6rem; color: var(--gold-bright);
+      text-transform: uppercase; letter-spacing: 0.07em;
+    }
+    .vtoc-title {
+      font-size: 0.76rem; font-weight: 700; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+       SHARED SECTION HEADERS, COMPACT EDITORIAL COPY & PHOTO FRAMES
+       ========================================================================= */
+    .band-light {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: clamp(2.4rem, 4vw, 3.6rem) 24px;
+    }
+
+    .band-dark {
+      background: var(--dark);
+      color: var(--dark-ink);
+      padding: clamp(2.6rem, 4.5vw, 4rem) 24px;
+      border-top: 3px solid var(--crimson);
+      border-bottom: 3px solid var(--crimson);
+    }
+    .band-dark-inner {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+    }
+
+    .sec-header {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: end;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .band-dark .sec-header { border-bottom-color: var(--dark-border); }
+
+    .sec-kicker {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em; color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    .band-dark .sec-kicker { color: var(--gold-bright); }
+
+    .sec-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800; line-height: 1.12; letter-spacing: -0.02em;
+      margin: 0; color: var(--ink); text-wrap: balance;
+    }
+    .band-dark .sec-header h2 { color: #fff; }
+
+    .sec-lead {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.06rem; line-height: 1.62; color: var(--ink-secondary);
+    }
+    .band-dark .sec-lead { color: #CFD8E6; }
+
+    .photo-box {
+      position: relative;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: #0A0F18;
+      outline: 1px solid rgba(20, 20, 19, 0.12);
+      outline-offset: -1px;
+      cursor: zoom-in;
+    }
+    .band-dark .photo-box { outline-color: rgba(255, 255, 255, 0.14); }
+    .photo-box img {
+      width: 100%; height: auto;
+      transition: transform 300ms ease;
+    }
+    .photo-box:hover img { transform: scale(1.016); }
+
+    .exhibit-tag {
+      position: absolute; top: 12px; left: 12px; z-index: 4;
+      background: rgba(9, 15, 27, 0.88); color: #fff;
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 4px 9px; border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+    }
+    .exhibit-tag.red { background: rgba(185, 28, 28, 0.92); border-color: rgba(255,255,255,0.28); }
+
+    .zoom-hint {
+      position: absolute; bottom: 12px; right: 12px; z-index: 4;
+      background: rgba(9, 15, 27, 0.84); color: #fff;
+      font-family: var(--font-mono); font-size: 0.65rem;
+      padding: 4px 9px; border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+
+    figure { margin: 0; }
+    figcaption {
+      margin-top: 8px;
+      font-family: var(--font-sans); font-size: 0.82rem; line-height: 1.48;
+      color: var(--ink-muted);
+    }
+    figcaption strong { color: var(--ink); }
+    .band-dark figcaption { color: var(--dark-muted); }
+    .band-dark figcaption strong { color: #fff; }
+
+    /* =========================================================================
+       ACT I: MEDIA-LED SPLIT (PARADOX + 4-PANEL BROADCAST QUAD)
+       ========================================================================= */
+    .split-feature {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-left: 4px solid var(--crimson);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .quote-kicker {
+      font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em; color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .quote-card blockquote {
+      margin: 0 0 10px;
+      font-family: var(--font-serif); font-size: 1.12rem; font-style: italic;
+      font-weight: 600; line-height: 1.45; color: var(--ink);
+    }
+    .quote-card cite {
+      font-style: normal; font-family: var(--font-sans); font-size: 0.78rem; color: var(--ink-muted);
+    }
+
+    .spec-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      font-family: var(--font-sans);
+    }
+    .spec-tile {
+      background: var(--paper-alt); border: 1px solid var(--rule-strong);
+      border-radius: var(--r-md); padding: 12px 14px;
+    }
+    .spec-tile .k {
+      font-family: var(--font-mono); font-size: 0.63rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--ink-muted);
+    }
+    .spec-tile .v {
+      font-size: 0.88rem; font-weight: 800; color: var(--ink); margin-top: 3px;
+    }
+
+    /* =========================================================================
+       ACT II: ALL 11 SORORITY HOUSES VISIBLE MEDIA WALL
+       ========================================================================= */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .dark-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dark-pill {
+      padding: 7px 13px; border-radius: var(--r-sm);
+      border: 1px solid var(--dark-border); background: var(--dark-elev);
+      color: var(--dark-muted); font-family: var(--font-sans);
+      font-size: 0.75rem; font-weight: 600; transition: all 140ms ease;
+    }
+    .dark-pill:hover { background: var(--dark-card); color: #fff; }
+    .dark-pill.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    /* All 11 chapters visibly rendered as a rich photo wall! */
+    .sorority-wall {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .house-card {
+      background: var(--dark-elev);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease;
+      display: flex; flex-direction: column;
+    }
+    .house-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-bright);
+    }
+    .house-card.featured-wide {
+      grid-column: span 2;
+    }
+    .house-img-wrap { position: relative; background: #05080F; overflow: hidden; }
+    .house-img-wrap img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      transition: transform 300ms ease;
+    }
+    .house-card.featured-wide .house-img-wrap img {
+      aspect-ratio: 16 / 9;
+    }
+    .house-card:hover .house-img-wrap img { transform: scale(1.03); }
+    .house-body {
+      padding: 12px 14px; font-family: var(--font-sans); flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .house-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+    .house-name { font-weight: 800; font-size: 0.94rem; color: #fff; margin: 0 0 3px; }
+    .house-desc { font-size: 0.78rem; line-height: 1.44; color: var(--dark-muted); margin: 0 0 8px; }
+    .house-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 8px; border-top: 1px solid var(--dark-border);
+      font-family: var(--font-mono); font-size: 0.66rem; color: var(--dark-muted);
+    }
+    .house-foot .dmg { color: #FCA5A5; font-weight: 700; }
+
+    /* =========================================================================
+       ACT III: VIDEO SCREENING ROOM (wu1YJ.mp4) + 5-PHOTO POOL ESSAY
+       ========================================================================= */
+    .video-stage {
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: start;
+      margin-bottom: 24px;
+    }
+    .video-shell {
+      background: #04070E; border: 1px solid rgba(255,255,255,0.16);
+      border-radius: var(--r-lg); overflow: hidden;
+      box-shadow: 0 24px 60px -16px rgba(0,0,0,0.6);
+    }
+    .video-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px; background: #0E1729;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--dark-muted);
+    }
+    .video-shell video { width: 100%; max-height: 520px; background: #000; display: block; }
+    .video-caption-bar {
+      padding: 10px 16px; font-family: var(--font-sans); font-size: 0.8rem;
+      color: var(--dark-muted); background: #0B1220;
+    }
+
+    .cue-panel {
+      background: var(--surface); border: 1px solid var(--rule-strong);
+      border-radius: var(--r-lg); padding: 18px; font-family: var(--font-sans);
+    }
+    .cue-panel h3 {
+      margin: 0 0 12px; font-family: var(--font-mono); font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--crimson);
+    }
+    .cue-btn {
+      width: 100%; text-align: left; background: var(--paper);
+      border: 1px solid var(--rule); border-radius: var(--r-md);
+      padding: 10px 12px; margin-bottom: 8px;
+      display: flex; gap: 10px; align-items: flex-start;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .cue-btn:last-child { margin-bottom: 0; }
+    .cue-btn:hover { border-color: var(--crimson); background: #FFF8F6; }
+    .cue-time {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800;
+      color: #fff; background: var(--crimson); padding: 2px 7px; border-radius: 3px;
+      flex-shrink: 0; font-variant-numeric: tabular-nums;
+    }
+    .cue-copy { font-size: 0.8rem; line-height: 1.4; color: var(--ink-secondary); }
+    .cue-copy strong { display: block; color: var(--ink); font-size: 0.84rem; margin-bottom: 2px; }
+
+    .pool-mosaic-top {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px;
+    }
+    .pool-mosaic-bot {
+      display: grid; grid-template-columns: 1.25fr 1.15fr 0.85fr; gap: 18px;
+    }
+    .pool-mosaic-bot .photo-box img { aspect-ratio: 16 / 10; object-fit: contain; background: #05080F; }
+
+    /* =========================================================================
+       SPONSORED ADVERTISEMENT BREAK: HOT DOG JESUS INFLATABLE POOL FLOATY
+       ========================================================================= */
+    .ad-break-band {
+      background: linear-gradient(180deg, #FFF7E6 0%, #FFEDC7 100%);
+      border-top: 2px dashed #C27803;
+      border-bottom: 2px dashed #C27803;
+      padding: clamp(2.2rem, 4vw, 3.4rem) 24px;
+      position: relative;
+    }
+    .ad-break-inner {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+    }
+    .ad-disclaimer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: #92400E;
+      padding-bottom: 12px; margin-bottom: 20px;
+      border-bottom: 1px solid rgba(146, 64, 14, 0.25);
+    }
+    .ad-card-shell {
+      background: #FFFFFF;
+      border: 2px solid #D97706;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 50px -18px rgba(146, 64, 14, 0.28);
+    }
+    .ad-banner-top {
+      background: linear-gradient(90deg, #B91C1C 0%, #D97706 55%, #F59E0B 100%);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .ad-banner-kicker {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase; color: #FEF08A;
+      margin-bottom: 3px;
+    }
+    .ad-banner-title {
+      font-family: var(--font-serif); font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      font-weight: 800; line-height: 1.08; margin: 0; color: #fff;
+    }
+    .ad-price-burst {
+      background: #FEF08A; color: #991B1B;
+      border: 2px solid #fff; border-radius: var(--r-md);
+      padding: 8px 14px; text-align: center; font-family: var(--font-sans);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2); flex-shrink: 0;
+    }
+    .ad-price-burst .now { font-size: 1.35rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+    .ad-price-burst .sub { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+
+    .ad-main-grid {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px;
+      padding: 24px; align-items: start;
+    }
+    .ad-quote-strip {
+      background: #FFFBEB; border: 1px solid #FCD34D; border-left: 4px solid #D97706;
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      padding: 12px 15px; margin-bottom: 14px;
+      font-family: var(--font-serif); font-size: 1.02rem; font-style: italic;
+      color: #78350F; line-height: 1.45;
+    }
+    .ad-quote-strip strong { font-style: normal; font-family: var(--font-mono); font-size: 0.64rem; display: block; text-transform: uppercase; letter-spacing: 0.08em; color: #B45309; margin-bottom: 4px; }
+
+    .ad-product-photos {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;
+    }
+    .ad-product-photos .photo-box img {
+      aspect-ratio: 4 / 3; object-fit: cover;
+    }
+    .ad-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-bottom: 14px; font-family: var(--font-sans); font-size: 0.78rem;
+    }
+    .ad-spec-pill {
+      background: #FEF3C7; border: 1px solid #FDE68A; color: #78350F;
+      padding: 7px 10px; border-radius: var(--r-sm); font-weight: 700;
+    }
+    .ad-sku-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .ad-sku-btn {
+      text-align: left; padding: 9px 10px; border-radius: var(--r-md);
+      border: 1.5px solid #E5E7EB; background: #FAF8F4;
+      font-family: var(--font-sans); transition: all 140ms ease;
+    }
+    .ad-sku-btn:hover, .ad-sku-btn.selected {
+      border-color: #D97706; background: #FFFBEB;
+    }
+    .ad-sku-btn .sku-name { font-size: 0.73rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .ad-sku-btn .sku-price { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: #B91C1C; margin-top: 3px; }
+    .ad-cta-btn {
+      width: 100%; padding: 13px 16px; border: none; border-radius: var(--r-md);
+      background: linear-gradient(90deg, #B91C1C 0%, #D97706 100%);
+      color: #fff; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 900;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      box-shadow: 0 8px 20px -6px rgba(185, 28, 28, 0.55);
+      transition: transform 120ms ease, filter 150ms ease;
+    }
+    .ad-cta-btn:hover { filter: brightness(1.07); }
+    .ad-cta-btn:active { transform: scale(0.985); }
+
+    .ad-demos-bar {
+      background: #111827; padding: 20px 24px 24px;
+      border-top: 2px solid #D97706;
+    }
+    .ad-demos-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 14px; font-family: var(--font-mono); font-size: 0.72rem;
+      color: #FDE047; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700;
+    }
+    .ad-demos-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+
+    /* =========================================================================
+       ACT IV & V: MARSHMALLOW VIDEO + DIPTYCH & UNDERCOVER SPY TRIPTYCH
+       ========================================================================= */
+    .marshmallow-showcase {
+      display: grid; grid-template-columns: 0.92fr 1.25fr 0.88fr; gap: 20px; align-items: start;
+    }
+    .triptych {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start;
+    }
+    .triptych .photo-box img { aspect-ratio: 16 / 10; object-fit: contain; background: #05080F; }
+
+    .scrum-banner {
+      margin-top: 22px;
+      background: #111827; color: #F3F4F6;
+      border-left: 4px solid var(--gold-bright);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      padding: 18px 22px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5;
+    }
+    .scrum-quote strong { display: block; font-size: 0.68rem; letter-spacing: 0.08em; margin-bottom: 4px; }
+
+    /* =========================================================================
+       ACT VI: DRY CLEANING CONSPIRACY + MOUSE-HOVER UV BLACKLIGHT DRESS SCANNER!
+       ========================================================================= */
+    .uv-centerpiece {
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    /* THE INTERACTIVE MOUSE-HOVER UV BLACKLIGHT DRESS CANVAS */
+    .uv-scanner-wrap {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: #07040F;
+      border: 2px solid rgba(0, 245, 212, 0.35);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8), 0 0 32px rgba(124, 58, 237, 0.25);
+      cursor: crosshair;
+      user-select: none;
+      touch-action: none;
+      --uv-x: 52%;
+      --uv-y: 54%;
+      --uv-r: 145px;
+    }
+    .uv-scanner-wrap.flood-on {
+      border-color: var(--uv-cyan);
+      box-shadow: 0 0 42px rgba(124, 58, 237, 0.55), 0 0 22px rgba(0, 245, 212, 0.35);
+    }
+
+    /* Layer 1: Normal Dry-Cleaner Counter Light (splats suppressed/dimmed) */
+    .uv-layer-normal {
+      width: 100%;
+      display: block;
+      filter: saturate(0.14) brightness(0.76) contrast(0.92) sepia(0.12);
+      transition: filter 300ms ease;
+    }
+
+    /* Extra subtle normal-light neutralizer over the dress splat zone so hover reveal pops dramatically! */
+    .uv-normal-veil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 18% 34% at 52% 58%, rgba(132, 124, 138, 0.62) 0%, rgba(126, 118, 132, 0.34) 55%, transparent 100%);
+      transition: opacity 300ms ease;
+    }
+    .uv-scanner-wrap.flood-on .uv-normal-veil { opacity: 0; }
+
+    /* Layer 2: Electric 365nm UV Blacklight Layer — Masked to Mouse Spotlight! */
+    .uv-layer-glow {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      filter: saturate(1.9) contrast(1.18) brightness(1.14) hue-rotate(-6deg);
+      -webkit-mask-image: radial-gradient(circle var(--uv-r) at var(--uv-x) var(--uv-y), #000 0%, rgba(0,0,0,0.96) 52%, rgba(0,0,0,0.35) 76%, transparent 100%);
+      mask-image: radial-gradient(circle var(--uv-r) at var(--uv-x) var(--uv-y), #000 0%, rgba(0,0,0,0.96) 52%, rgba(0,0,0,0.35) 76%, transparent 100%);
+      transition: opacity 220ms ease;
+    }
+    .uv-scanner-wrap.flood-on .uv-layer-glow {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    /* Ultraviolet Flashlight Halo Ring following the cursor */
+    .uv-beam-ring {
+      position: absolute;
+      left: var(--uv-x);
+      top: var(--uv-y);
+      width: calc(var(--uv-r) * 2);
+      height: calc(var(--uv-r) * 2);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+      border: 1.5px solid rgba(0, 245, 212, 0.72);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, rgba(0, 245, 212, 0.08) 55%, transparent 72%);
+      box-shadow: 0 0 28px rgba(124, 58, 237, 0.45), inset 0 0 24px rgba(0, 245, 212, 0.22);
+      z-index: 5;
+      transition: opacity 180ms ease;
+    }
+    .uv-beam-ring::after {
+      content: '365nm UV';
+      position: absolute;
+      top: -22px; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
+      color: var(--uv-cyan); background: rgba(9, 4, 24, 0.88);
+      padding: 2px 7px; border-radius: 3px; border: 1px solid rgba(0, 245, 212, 0.5);
+      white-space: nowrap;
+    }
+    .uv-scanner-wrap.flood-on .uv-beam-ring { opacity: 0; }
+
+    .uv-hud-bar {
+      position: absolute;
+      bottom: 12px; left: 12px; right: 12px; z-index: 6;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(8, 5, 20, 0.88);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: var(--r-sm);
+      padding: 8px 12px;
+      font-family: var(--font-mono); font-size: 0.68rem;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+    .uv-hud-status { color: var(--uv-cyan); font-weight: 700; }
+    .uv-hud-coords { color: var(--dark-muted); font-variant-numeric: tabular-nums; }
+
+    .uv-sidebar {
+      display: flex; flex-direction: column; gap: 16px;
+      font-family: var(--font-sans);
+    }
+    .uv-control-card {
+      background: var(--dark-elev);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--r-lg);
+      padding: 20px;
+    }
+    .uv-mode-btns {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 16px;
+    }
+    .uv-action-btn {
+      padding: 10px 12px; border-radius: var(--r-sm);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      background: var(--dark-card); color: #fff;
+      font-size: 0.76rem; font-weight: 700; transition: all 150ms ease;
+    }
+    .uv-action-btn.active {
+      background: var(--uv-cyan); border-color: var(--uv-cyan); color: #051319;
+    }
+    .uv-meter {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-bottom: 1px solid var(--dark-border);
+      font-family: var(--font-mono); font-size: 0.72rem;
+    }
+    .uv-meter:last-child { border-bottom: none; }
+    .uv-meter .k { color: var(--dark-muted); }
+    .uv-meter .v { font-weight: 700; color: #fff; }
+    .uv-meter .v.hit { color: var(--uv-cyan); }
+
+    .uv-broadcast-companion {
+      background: var(--dark-elev);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+
+    /* Raw + Broadcast Redacted Side-by-Side Comparison Panels (ALL photos visible!) */
+    .racket-pairs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+    .pair-block {
+      background: var(--dark-elev);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .pair-block-head {
+      padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--dark-border);
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold-bright);
+    }
+    .pair-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #05080F;
+    }
+    .pair-split .pane { position: relative; cursor: zoom-in; overflow: hidden; }
+    .pair-split .pane img {
+      width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #05080F;
+      transition: transform 280ms ease;
+    }
+    .pair-split .pane:hover img { transform: scale(1.03); }
+    .pair-cap {
+      padding: 12px 16px; font-family: var(--font-sans); font-size: 0.8rem;
+      line-height: 1.5; color: var(--dark-muted);
+    }
+    .pair-cap strong { color: #fff; }
+
+    /* Compact Visual Damages Bar */
+    .ledger-strip {
+      background: var(--dark-elev);
+      border: 1px solid var(--dark-border);
+      border-left: 4px solid var(--crimson);
+      border-radius: var(--r-md);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: center;
+      font-family: var(--font-sans);
+    }
+    .ledger-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .lbar-top { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
+    .lbar-top .amt { font-family: var(--font-mono); color: var(--gold-bright); }
+    .lbar-track { height: 8px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+    .lbar-fill { height: 100%; border-radius: 99px; }
+
+    /* =========================================================================
+       ACT VII: GOFUNDME RELIEF CAMPAIGN & CITIZEN TIP LINE
+       ========================================================================= */
+    .relief-grid {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: start;
+      font-family: var(--font-sans);
+    }
+    .gofundme-card {
+      background: var(--surface); border: 1px solid var(--rule-strong);
+      border-radius: var(--r-lg); overflow: hidden;
+      box-shadow: 0 12px 32px -16px rgba(11, 18, 32, 0.14);
+    }
+    .gfm-topbar {
+      background: #02A95C; color: #fff; padding: 11px 20px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .gfm-body { padding: 22px; }
+    .gfm-title { font-family: var(--font-serif); font-size: 1.48rem; font-weight: 800; margin: 0 0 8px; line-height: 1.18; }
+    .gfm-copy { font-size: 0.88rem; color: var(--ink-secondary); margin: 0 0 16px; line-height: 1.55; }
+    .gfm-raised { font-size: 1.75rem; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .gfm-goal { font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 8px; }
+    .gfm-progress-bg { height: 9px; background: #E5E7EB; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .gfm-progress-fill { height: 100%; width: 46.3%; background: #02A95C; border-radius: 99px; transition: width 320ms ease; }
+    .gfm-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .gfm-tier-btn {
+      text-align: left; padding: 9px 11px; border-radius: var(--r-md);
+      border: 1px solid var(--rule-strong); background: var(--paper); transition: all 140ms ease;
+    }
+    .gfm-tier-btn:hover, .gfm-tier-btn.selected { border-color: #02A95C; background: rgba(2,169,92,0.08); }
+    .gfm-tier-amt { font-family: var(--font-mono); font-weight: 800; font-size: 0.88rem; color: #047857; }
+    .gfm-tier-desc { font-size: 0.71rem; color: var(--ink-muted); }
+    .gfm-donate-btn {
+      width: 100%; padding: 12px; border: none; border-radius: var(--r-md);
+      background: #02A95C; color: #fff; font-size: 0.86rem; font-weight: 800;
+    }
+    .gfm-donate-btn:hover { background: #028A4B; }
+    .donor-list { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    .donor-item { padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 0.8rem; }
+    .donor-item:last-child { border-bottom: none; }
+    .donor-top { display: flex; justify-content: space-between; font-weight: 700; }
+    .donor-top .amt { color: #047857; font-family: var(--font-mono); }
+    .donor-msg { color: var(--ink-muted); font-size: 0.76rem; }
+
+    .tip-panel {
+      background: var(--surface); border: 1px solid var(--rule-strong);
+      border-radius: var(--r-lg); padding: 22px;
+    }
+    .tip-panel h3 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 1.35rem; font-weight: 800; }
+    .field-label {
+      display: block; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted); margin: 10px 0 4px;
+    }
+    .field-input {
+      width: 100%; padding: 8px 11px; border: 1px solid var(--rule-strong);
+      border-radius: var(--r-sm); font-family: var(--font-sans); font-size: 0.85rem;
+      background: var(--paper); color: var(--ink);
+    }
+    .feed-card {
+      padding: 10px 12px; background: var(--paper); border: 1px solid var(--rule);
+      border-left: 3px solid var(--crimson); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      margin-top: 10px;
+    }
+    .feed-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.65rem; color: var(--ink-muted); margin-bottom: 3px; }
+    .feed-meta strong { color: var(--crimson); }
+    .feed-quote { margin: 0; font-size: 0.8rem; color: var(--ink); line-height: 1.42; }
+
+    /* =========================================================================
+       MODALS: FULLSCREEN LIGHTBOX & STUDIO A TELEPROMPTER
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 8, 16, 0.94);
+      backdrop-filter: blur(8px); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .lightbox-inner { max-width: 1180px; width: 100%; max-height: 94vh; display: flex; flex-direction: column; gap: 12px; }
+    .lightbox-bar { display: flex; justify-content: space-between; align-items: center; color: #fff; font-family: var(--font-mono); font-size: 0.74rem; }
+    .lightbox-media { display: flex; align-items: center; justify-content: center; min-height: 0; }
+    .lightbox-media img { max-height: 76vh; max-width: 100%; object-fit: contain; border-radius: var(--r-sm); }
+    .lightbox-caption {
+      background: rgba(17, 26, 44, 0.92); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--r-md); padding: 12px 16px; color: #E2E8F0;
+      font-family: var(--font-sans); font-size: 0.84rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    }
+
+    .prompter-shell {
+      max-width: 960px; width: 100%; max-height: 90vh; background: #070C16;
+      border: 1px solid rgba(255,255,255,0.18); border-radius: var(--r-lg);
+      overflow: hidden; display: flex; flex-direction: column; color: #fff;
+    }
+    .prompter-toolbar {
+      background: #111A2C; padding: 12px 18px; border-bottom: 1px solid var(--dark-border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .prompter-viewport { overflow-y: auto; padding: 32px clamp(20px, 5vw, 52px) 100px; flex: 1; font-family: var(--font-sans); }
+    .prompter-segment { border-left: 3px solid var(--crimson); padding-left: 18px; margin-bottom: 32px; }
+    .prompter-cue { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold-bright); background: rgba(245,158,11,0.12); padding: 4px 9px; border-radius: 3px; margin-bottom: 12px; }
+    .prompter-line { font-size: 1.24rem; font-weight: 700; line-height: 1.45; margin: 0 0 16px; color: #F8FAFC; }
+    .prompter-speaker { display: block; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; color: #FBBF24; margin-bottom: 3px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--dark); color: #fff;
+      border-left: 4px solid var(--gold-bright); padding: 11px 16px; border-radius: var(--r-sm);
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.35); z-index: 300;
+      opacity: 0; transform: translateY(8px); pointer-events: none; transition: all 180ms ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .site-footer {
+      background: var(--dark); color: var(--dark-muted);
+      border-top: 4px solid var(--crimson); padding: 34px 24px;
+      font-family: var(--font-sans); font-size: 0.8rem;
+    }
+    .footer-inner {
+      max-width: var(--max-wide); margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .sec-header,
+      .split-feature,
+      .video-stage,
+      .ad-main-grid,
+      .ad-demos-grid,
+      .uv-centerpiece,
+      .racket-pairs-grid,
+      .relief-grid,
+      .ledger-strip {
+        grid-template-columns: 1fr;
+      }
+      .visual-toc { grid-template-columns: repeat(2, 1fr); }
+      .sorority-wall { grid-template-columns: repeat(2, 1fr); }
+      .house-card.featured-wide { grid-column: span 2; }
+      .ledger-bars { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .masthead-top { flex-direction: column; align-items: flex-start; padding: 10px 16px; gap: 8px; }
+      .masthead-actions { width: 100%; }
+      .masthead-actions .btn { flex: 1 1 auto; justify-content: center; padding: 6px 8px; font-size: 0.72rem; }
+      .brand-edition { display: none; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .visual-toc,
+      .sorority-wall,
+      .pool-mosaic-top,
+      .pool-mosaic-bot,
+      .ad-product-photos,
+      .ad-sku-row,
+      .ad-specs,
+      .marshmallow-showcase,
+      .triptych,
+      .scrum-banner,
+      .pair-split,
+      .gfm-tiers {
+        grid-template-columns: 1fr;
+      }
+      .house-card.featured-wide { grid-column: span 1; }
+      .band-light, .band-dark, .hero, .ad-break-band { padding-left: 16px; padding-right: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress -->
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Live Broadcast Wire -->
+  <div class="wire-strip" role="region" aria-label="Breaking news wire">
+    <div class="wire-inner">
+      <div class="wire-badge"><span class="live-dot"></span><span>BN4 WIRE</span></div>
+      <div class="wire-marquee">
+        <div class="wire-track">
+          <span>DRY-CLEANING DAMAGES SURPASS $10,420,000 ACROSS BOULDER</span><span class="sep">///</span>
+          <span>DETECTIVE DIRECTIVE #9422: DO NOT INTERVENE — FILM EVERY ANGLE &amp; CALL 1-800-555-TIPS</span><span class="sep">///</span>
+          <span>ALL 11 CU BOULDER SORORITIES HIT IN 4-HOUR UNIVERSITY HILL BLITZ</span><span class="sep">///</span>
+          <span>UNDERCOVER MALE SPY UNMASKED AFTER “HOT DOG JESUS” POOL PARTY</span><span class="sep">///</span>
+          <span>INTERACTIVE 365NM UV BLACKLIGHT CONFIRMS 50/50 WHOLE MILK &amp; HEAVY CREAM</span><span class="sep">///</span>
+          <span>DRY-CLEANING DAMAGES SURPASS $10,420,000 ACROSS BOULDER</span><span class="sep">///</span>
+          <span>DETECTIVE DIRECTIVE #9422: DO NOT INTERVENE — FILM EVERY ANGLE &amp; CALL 1-800-555-TIPS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Masthead -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <a href="#top" class="brand-lockup">
+        <div class="brand-bug" aria-hidden="true">
+          <div class="brand-bug-text">BOULDER<br />NEWS</div>
+          <div class="brand-bug-num">4</div>
+        </div>
+        <div>
+          <span class="brand-name">Boulder News 4 Investigates</span>
+          <span class="brand-edition">Visual Special Report • Case #9422-CU • Full Broadcast Newscast + 30 Photos + 6 Clips</span>
+        </div>
+      </a>
+      <div class="masthead-actions">
+        <a href="#full-newscast" class="btn btn-primary">📺 Watch Full Newscast</a>
+        <a href="#ad-holy-glizzy" class="btn" style="background:#FEF3C7; border-color:#D97706; color:#92400E;">🌭 Floaty Ad</a>
+        <a href="#act-racket" class="btn btn-uv">🔦 UV Scanner</a>
+        <button type="button" class="btn btn-dark" onclick="openPrompter()">Script</button>
+      </div>
+    </div>
+    <nav class="chapter-rail" aria-label="Story chapters">
+      <div class="chapter-rail-inner">
+        <a class="chapter-link" href="#act-downtown"><span class="num">I.</span>Police Video &amp; Origins</a>
+        <a class="chapter-link" href="#act-hill"><span class="num">II.</span>11-House Wall</a>
+        <a class="chapter-link" href="#act-pool"><span class="num">III.</span>“Hot Dog Jesus” Siege</a>
+        <a class="chapter-link" href="#ad-holy-glizzy"><span class="num">AD.</span>Floaty Commercials</a>
+        <a class="chapter-link" href="#act-marshmallow"><span class="num">IV.</span>Marshmallow Video</a>
+        <a class="chapter-link" href="#act-spy"><span class="num">V.</span>Undercover Spy</a>
+        <a class="chapter-link" href="#act-racket"><span class="num">VI.</span>Dry Cleaners &amp; UV Lab</a>
+        <a class="chapter-link" href="#act-relief"><span class="num">VII.</span>Relief &amp; Tips</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================== -->
+    <!-- CINEMATIC VISUAL HERO                                                 -->
+    <!-- ===================================================================== -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker-row">
+              <span class="kicker-pill">Visual Investigation</span>
+              <span>The Splat Kings Files • Dec. 10, 2026</span>
+            </div>
+            <h1>Cream, Chaos, and the $10 Million Dry-Cleaning Conspiracy</h1>
+            <p class="hero-deck">
+              Inside the bizarre Boulder siege led by <strong>“Splat Master Flash”</strong>: 95-PSI canisters of whole milk and heavy cream, all eleven CU sororities ambushed in four hours, a candlelit “Hot Dog Jesus” pool party caught on tape, an unmasked undercover spy, and a suspected dry-cleaning cartel exposed under 365nm ultraviolet light.
+            </p>
+            <div class="hero-byline">
+              <span>By <strong>Dana Vance</strong>, <strong>Marcus Sterling</strong> &amp; <strong>Chloe Ramirez</strong></span>
+              <span>Boulder News 4 I-Team • All 30 Photos &amp; 6 Videos Embedded</span>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat"><div class="k">Cleaning Claims</div><div class="v red">$10.4M+</div></div>
+              <div class="hero-stat"><div class="k">Hill Sweep</div><div class="v gold">11 / 11</div></div>
+              <div class="hero-stat"><div class="k">Dairy Payload</div><div class="v">95 PSI</div></div>
+              <div class="hero-stat"><div class="k">Media Archive</div><div class="v">30 + 6 Vids</div></div>
+            </div>
+          </div>
+
+          <figure id="full-newscast">
+            <div class="video-shell" style="border-color:rgba(245,158,11,0.55);">
+              <div class="video-topbar" style="background:#111A2C;">
+                <span style="color:#FCA5A5; font-weight:800; display:inline-flex; align-items:center; gap:6px;">
+                  <span class="live-dot" style="background:#EF4444;"></span> FULL SPECIAL BROADCAST NEWSCAST + AD BREAK
+                </span>
+                <span style="color:#FDE047;">03:26 • AUDIO ON 🔊</span>
+              </div>
+              <video
+                id="fullNewscastVideo"
+                controls
+                playsinline
+                preload="metadata"
+                poster="Gemini_Generated_Image_y75f2ry75f2ry75f%20(1).jpeg"
+                style="width:100%; aspect-ratio:16/9; background:#000;"
+              >
+                <source src="boulder_news_4_splat_kings_newscast_imessage_v2.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video playback.
+              </video>
+              <div class="video-caption-bar" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <span><strong style="color:#fff;">Watch the Complete Special Report:</strong> Full 3m 26s Boulder News 4 broadcast with the Hot Dog Jesus Inflatable Pool Floaty commercial break, all 6 videos &amp; 11-house sweep.</span>
+                <button type="button" class="dark-pill" style="padding:3px 9px; font-size:0.68rem;" onclick="openLightbox('y75f2r_street')">View Ground Zero Photo</button>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Visual Story Jump Strip -->
+        <div class="visual-toc" aria-label="Visual highlights jump bar">
+          <a class="vtoc-card" href="#act-hill">
+            <img src="Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(10).jpeg" alt="Alpha Chi Omega ambush preview" />
+            <div class="vtoc-meta"><div class="vtoc-kicker">11 Photos</div><div class="vtoc-title">Sorority Row Blitz</div></div>
+          </a>
+          <a class="vtoc-card" href="#act-pool">
+            <img src="Gemini_Generated_Image_8cx6gc8cx6gc8cx6%20(2).jpeg" alt="Hot Dog Jesus shrine preview" />
+            <div class="vtoc-meta"><div class="vtoc-kicker">▶ 0:15 Video</div><div class="vtoc-title">“Hot Dog Jesus” Siege</div></div>
+          </a>
+          <a class="vtoc-card" href="#act-marshmallow">
+            <img src="Gemini_Generated_Image_g708h4g708h4g708.jpeg" alt="Marshmallow suit preview" />
+            <div class="vtoc-meta"><div class="vtoc-kicker">▶ 0:15 Video</div><div class="vtoc-title">Marshmallow Suits</div></div>
+          </a>
+          <a class="vtoc-card" href="#ad-holy-glizzy">
+            <img src="CleanShot%202026-12-10%20at%2012.03.23%20PM.jpg" alt="Hot Dog Jesus inflatable pool floaty ad preview" />
+            <div class="vtoc-meta"><div class="vtoc-kicker">🌭 3 Ad Videos</div><div class="vtoc-title">Holy Glizzy Floaty</div></div>
+          </a>
+          <a class="vtoc-card" href="#act-racket">
+            <img src="Gemini_Generated_Image_ah61huah61huah61.jpeg" alt="UV Blacklight dress scanner preview" />
+            <div class="vtoc-meta"><div class="vtoc-kicker">🔦 Interactive</div><div class="vtoc-title">UV Blacklight Lab</div></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ACT I: THE DOWNTOWN "MEDIA EXPERIMENT"                                -->
+    <!-- ===================================================================== -->
+    <section class="band-light" id="act-downtown">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Act I — The Downtown Origins</div>
+          <h2>The Manifesto: “You Are Already Our Camera Crew”</h2>
+        </div>
+        <p class="sec-lead">
+          Taped outside the Channel 4 newsroom with a marshmallow wax seal, Splat Master Flash’s manifesto called the cream ambushes a live <strong>“media experiment”</strong>—and Boulder detectives walked straight into the lab.
+        </p>
+      </div>
+
+      <!-- FEATURED BREAKING VIDEO V-01: POLICE OFFICER AMBUSHED BY MARSHMALLOW (J9AzS.mp4) -->
+      <div class="video-stage" style="margin-bottom:24px;">
+        <div class="video-shell">
+          <div class="video-topbar">
+            <span style="color:#FCA5A5; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+              <span class="live-dot" style="background:#EF4444;"></span> EXHIBIT V-01 // BREAKING POLICE AMBUSH (“CREAMY CHAOS!”)
+            </span>
+            <span>SUBURBAN BACKYARD PARTY • 00:15 • AUDIO ON</span>
+          </div>
+          <video
+            id="policeVideo"
+            controls
+            playsinline
+            preload="metadata"
+            style="width:100%; max-height:480px; background:#000;"
+          >
+            <source src="J9AzS.mp4" type="video/mp4" />
+            Your browser does not support embedded HTML5 video playback.
+          </video>
+          <div class="video-caption-bar">
+            <strong style="color:#fff;">Even Law Enforcement Wasn’t Safe:</strong> Press play with sound to watch a Gaussian Splat Marshmallow blast a uniformed officer point-blank as he spins across the lawn yelling <em>“I’m melting!”</em> while partygoers watch and laugh.
+          </div>
+        </div>
+
+        <div>
+          <div class="quote-card">
+            <div class="quote-kicker">Official Police Directive #9422 // The Paradox</div>
+            <blockquote>
+              “If you witness a splatting in progress, do not intervene. Pull out your phone, start recording, capture every angle you can, and send that footage straight to our tip line—and to local media outlets.”
+            </blockquote>
+            <cite>— Lead Detective Harrison Cole, accidentally deputizing 105,000 Boulder residents as Splat Master Flash’s unpaid film crew.</cite>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-tile"><div class="k">Delivery Canister</div><div class="v">2.5-Gal Stainless Tank</div></div>
+            <div class="spec-tile"><div class="k">Pressure Charge</div><div class="v">95 PSI (CO₂ / N₂)</div></div>
+            <div class="spec-tile"><div class="k">Signature Blend</div><div class="v">50% Milk / 50% Cream</div></div>
+            <div class="spec-tile"><div class="k">Exit Velocity</div><div class="v">41 Feet / Second</div></div>
+          </div>
+        </div>
+      </div>
+
+      <figure>
+        <div class="photo-box" onclick="openLightbox('y75f2r_quad')">
+          <span class="exhibit-tag">Exhibit 02 // BN4 5:14 PM Citizen Tip Quad</span>
+          <img
+            src="Gemini_Generated_Image_y75f2ry75f2ry75f.jpeg"
+            alt="Boulder News 4 live 4-panel grid of citizen-submitted smartphone videos showing downtown plaza splat attacks."
+          />
+          <span class="zoom-hint">Inspect 4-panel broadcast grid</span>
+        </div>
+        <figcaption>
+          <strong>The City Becomes the Crew:</strong> Within three hours of the police briefing, 140+ citizen clips flooded the News 4 tip line while grocery stores within six blocks sold out of heavy whipping cream.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ACT II: ALL 11 SORORITY CHAPTERS — VISIBLE FULL PHOTO WALL            -->
+    <!-- ===================================================================== -->
+    <section class="band-dark" id="act-hill">
+      <div class="band-dark-inner">
+        <div class="sec-header">
+          <div>
+            <div class="sec-kicker">Act II — Operation “The Hill” (12:14 PM – 4:18 PM)</div>
+            <h2>Four Hours, Eleven Houses: The Complete University Hill Evidence Wall</h2>
+          </div>
+          <p class="sec-lead">
+            Every recognized Panhellenic and Associate sorority chapter at CU Boulder was hit in military-grade sequence beneath the Flatirons—every single strike captured below.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="dark-controls">
+            <button type="button" class="dark-pill active" id="fltAll" onclick="filterWall('all')">All 11 Chapters</button>
+            <button type="button" class="dark-pill" id="fltPrimary" onclick="filterWall('primary')">Panhellenic Houses (9)</button>
+            <button type="button" class="dark-pill" id="fltAssoc" onclick="filterWall('associate')">Associate Chapters (2)</button>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--dark-muted);">
+            CLICK ANY HOUSE TO INSPECT FULL-RESOLUTION EVIDENCE
+          </span>
+        </div>
+
+        <!-- ALL 11 CHAPTER PHOTOS IMMEDIATELY VISIBLE ON PAGE -->
+        <div class="sorority-wall" id="sororityWall">
+          <!-- Populated immediately on DOMContentLoaded with all 11 chapter photos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ACT III: HOMECOMING POOL PARTY & "HOT DOG JESUS" (EMBEDDED VIDEO!)    -->
+    <!-- ===================================================================== -->
+    <section class="band-light" id="act-pool">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Act III — Peak Absurdity on Homecoming Weekend</div>
+          <h2>Champagne, Sequins &amp; “Hot Dog Jesus”: The Pool Party Siege</h2>
+        </div>
+        <p class="sec-lead">
+          First came an afternoon pool barrage past motorized <strong>“Hot Dog Jesus”</strong> floaties. Hours later, sequined partygoers gathered around a candlelit <em>Holy Glizzy</em> altar for the Annual Hot Dog Eating Contest—and someone hit record.
+        </p>
+      </div>
+
+      <!-- EMBEDDED VIDEO SCREENING ROOM (wu1YJ.mp4) -->
+      <div class="video-stage">
+        <div class="video-shell">
+          <div class="video-topbar">
+            <span style="color:#FCA5A5; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+              <span class="live-dot" style="background:#EF4444;"></span> EXHIBIT V-02 // EXCLUSIVE CITIZEN VIDEO (AUDIO ON)
+            </span>
+            <span>UNIVERSITY HILL POOL DECK • 00:15</span>
+          </div>
+          <video
+            id="glizzyVideo"
+            controls
+            playsinline
+            preload="metadata"
+            poster="Gemini_Generated_Image_8cx6gc8cx6gc8cx6%20(2).jpeg"
+          >
+            <source src="wu1YJ.mp4" type="video/mp4" />
+            Your browser does not support embedded HTML5 video playback.
+          </video>
+          <div class="video-caption-bar">
+            <strong style="color:#fff;">Verified Poolside Footage:</strong> Press play with sound to hear revelers roar <em>“PRAISE THE GLIZZY!”</em> milliseconds before pressurized heavy cream arcs across the altar.
+          </div>
+        </div>
+
+        <div class="cue-panel">
+          <h3>Click Any Timestamp to Jump</h3>
+          <button type="button" class="cue-btn" onclick="seekVideo(0)">
+            <span class="cue-time">0:00</span>
+            <span class="cue-copy"><strong>The Candlelit Altar</strong>Homecoming guests gather before the illuminated “HOT DOG JESUS / THE HOLY GLIZZY” shrine as mist enters frame right.</span>
+          </button>
+          <button type="button" class="cue-btn" onclick="seekVideo(1.2)">
+            <span class="cue-time">0:01</span>
+            <span class="cue-copy"><strong>“PRAISE THE GLIZZY!!”</strong>Hands fly skyward in unison before the condiment-flanked frankfurter statue.</span>
+          </button>
+          <button type="button" class="cue-btn" onclick="seekVideo(3.5)">
+            <span class="cue-time">0:03</span>
+            <span class="cue-copy"><strong>95-PSI Direct Impact</strong>Pressurized cream slams across the foreground as guests recoil and onlookers keep filming.</span>
+          </button>
+          <button type="button" class="cue-btn" onclick="seekVideo(9.5)">
+            <span class="cue-time">0:09</span>
+            <span class="cue-copy"><strong>Total Couture Saturation</strong>Secondary bursts drench sequined dresses across both flanks—$28,400 in damages in 15 seconds.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ALL 5 POOL PARTY PHOTOGRAPHS EMBEDDED DIRECTLY BELOW THE VIDEO -->
+      <div class="pool-mosaic-top">
+        <figure>
+          <div class="photo-box" onclick="openLightbox('glizzy_shrine')">
+            <span class="exhibit-tag">Exhibit 14 // Nighttime Shrine Strike</span>
+            <img src="Gemini_Generated_Image_8cx6gc8cx6gc8cx6%20(2).jpeg" alt="Poolside candlelit Hot Dog Jesus altar ambushed by heavy cream from frame right." />
+          </div>
+          <figcaption><strong>The Holy Glizzy Altar:</strong> Flash still captured as pressurized cream cuts across red and emerald Homecoming dresses.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-box" onclick="openLightbox('hotdog_contest')">
+            <span class="exhibit-tag">Exhibit 15 // Hot Dog Contest Breach</span>
+            <img src="Gemini_Generated_Image_8cx6gc8cx6gc8cx6%20(3).jpeg" alt="Dual hooded Splat Kings spraying champagne bottles and hot dog eating contest tables while students film." />
+          </div>
+          <figcaption><strong>Dual-Canister Table Sweep:</strong> Hooded operatives saturate champagne and hot-dog trays while guests film from every corner.</figcaption>
+        </figure>
+      </div>
+
+      <div class="pool-mosaic-bot">
+        <figure>
+          <div class="photo-box" onclick="openLightbox('pool_broadcast')">
+            <span class="exhibit-tag">Exhibit 16 // BN4 Live 4:32 PM</span>
+            <img src="Gemini_Generated_Image_muym3emuym3emuym.jpeg" alt="Boulder News 4 4:32 PM broadcast of the daytime University Hill pool attack beneath the Flatirons." />
+          </div>
+          <figcaption><strong>Afternoon Breaking News:</strong> Earlier at 4:32 PM, BN4 aired live partygoer video of the daytime pool breach.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-box" onclick="openLightbox('pool_raw')">
+            <span class="exhibit-tag">Exhibit 17 // Daytime Pool Deck Raw</span>
+            <img src="Gemini_Generated_Image_vlr5afvlr5afvlr5.jpeg" alt="Balaclava-clad operative firing a dairy tank into the pool past Hot Dog Jesus floaties." />
+          </div>
+          <figcaption><strong>Point-Blank Poolside Barrage:</strong> Swimmers take heavy cream while revelers cruise by on jet-propelled Glizzy rafts.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-box" onclick="openLightbox('glizzy_crop')">
+            <span class="exhibit-tag">Exhibit 18 // Forensic Crop</span>
+            <img src="CleanShot%202026-12-10%20at%2010.36.17%20AM.jpg" alt="Close-up forensic detail of twin haloed Hot Dog Jesus pool floats." />
+          </div>
+          <figcaption><strong>Exhibit 409-C:</strong> Isolated detail of the haloed Hot Dog Jesus pool lounges used to verify property lines.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SPONSORED ADVERTISEMENT: HOT DOG JESUS INFLATABLE POOL FLOATY!        -->
+    <!-- ===================================================================== -->
+    <aside class="ad-break-band" id="ad-holy-glizzy" aria-label="Sponsored Advertisement: Hot Dog Jesus Inflatable Pool Floaty">
+      <div class="ad-break-inner">
+        <div class="ad-disclaimer">
+          <span>★ PAID ADVERTISEMENT • SPONSORED CONTENT • HOT DOG JESUS AQUATICS LLC</span>
+          <span>NOT ENDORSED BY BOULDER POLICE DEPT. OR PANHELLENIC COUNCIL</span>
+        </div>
+
+        <div class="ad-card-shell">
+          <div class="ad-banner-top">
+            <div>
+              <div class="ad-banner-kicker">As Seen At The University Hill Homecoming Pool Party • Now With Explosive Splat Valve™</div>
+              <h2 class="ad-banner-title">The Hot Dog Jesus “Holy Glizzy” Inflatable Pool Floaty</h2>
+            </div>
+            <div class="ad-price-burst">
+              <div class="now">$149.99</div>
+              <div class="sub">Free Rush Shipping • Praise The Lard™</div>
+            </div>
+          </div>
+
+          <div class="ad-main-grid">
+            <!-- FLAGSHIP VOICEOVER COMMERCIAL VIDEO (holy_glizzy_commercial_with_voice.mp4) -->
+            <div>
+              <div class="video-shell" style="border-color:#D97706;">
+                <div class="video-topbar" style="background:#1F1206; color:#FDE68A;">
+                  <span style="font-weight:800; display:inline-flex; align-items:center; gap:6px;">
+                    <span class="live-dot" style="background:#F59E0B;"></span> OFFICIAL TV COMMERCIAL (WITH BRITISH VOICEOVER)
+                  </span>
+                  <span>00:14 • TURN SOUND ON 🔊</span>
+                </div>
+                <video
+                  id="adHeroVideo"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="CleanShot%202026-12-10%20at%2010.36.17%20AM.jpg"
+                  style="width:100%; max-height:460px; background:#000;"
+                >
+                  <source src="holy_glizzy_commercial_with_voice.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video playback.
+                </video>
+                <div class="video-caption-bar" style="background:#160D05; color:#FCD34D;">
+                  <strong style="color:#fff;">Official Ad Spot:</strong> Watch the vertical center-valve eruption, poolside crowd soak, and double thumbs-up finale!
+                </div>
+              </div>
+            </div>
+
+            <!-- PRODUCT PHOTOS + SATIRICAL ORDER PANEL -->
+            <div>
+              <div class="ad-quote-strip">
+                <strong>Official Commercial Voiceover Transcript</strong>
+                “Is your pool party missing a little divine chaos? Introducing the Hot Dog Jesus Holy Glizzy Inflatable Pool Floaty, with explosive splat valve. One float, one valve, instant baptism of lard and glory. Praise the lard.”
+              </div>
+
+              <div class="ad-product-photos">
+                <figure>
+                  <div class="photo-box" onclick="openLightbox('ad_solo_floaty')">
+                    <span class="exhibit-tag" style="background:rgba(217,119,6,0.94);">Solo Lounge Edition</span>
+                    <img src="CleanShot%202026-12-10%20at%2012.03.23%20PM.jpg" alt="Close-up product photo of the Hot Dog Jesus Holy Glizzy inflatable pool floaty with woman reclining in pink bikini and sunglasses." />
+                  </div>
+                  <figcaption style="color:#78350F;"><strong>Golden Halo Backrest:</strong> Plush bun armrests + smiling blessing hands.</figcaption>
+                </figure>
+                <figure>
+                  <div class="photo-box" onclick="openLightbox('glizzy_crop')">
+                    <span class="exhibit-tag" style="background:rgba(185,28,28,0.92);">Twin Baptism Pack</span>
+                    <img src="CleanShot%202026-12-10%20at%2010.36.17%20AM.jpg" alt="Two Hot Dog Jesus inflatable pool floaties floating side-by-side at a sunny pool party." />
+                  </div>
+                  <figcaption style="color:#78350F;"><strong>Side-by-Side Chaos:</strong> Double the floaties, double the explosive valve range.</figcaption>
+                </figure>
+              </div>
+
+              <div class="ad-specs">
+                <div class="ad-spec-pill">🌭 Built-In Explosive Splat Valve™</div>
+                <div class="ad-spec-pill">🔴 Stealth Red Armrest Trigger</div>
+                <div class="ad-spec-pill">✨ Heavy-Gauge Vinyl Halo</div>
+                <div class="ad-spec-pill">💦 Zero-Deflation Geyser Tech</div>
+              </div>
+
+              <div class="ad-sku-row" role="radiogroup" aria-label="Choose floaty package">
+                <button type="button" class="ad-sku-btn selected" onclick="selectFloatySku('Solo Holy Glizzy Floaty', '$149.99', this)">
+                  <div class="sku-name">Solo Holy Glizzy</div>
+                  <div class="sku-price">$149.99</div>
+                </button>
+                <button type="button" class="ad-sku-btn" onclick="selectFloatySku('Twin Baptism 2-Pack', '$279.99', this)">
+                  <div class="sku-name">Twin Baptism 2-Pack</div>
+                  <div class="sku-price">$279.99</div>
+                </button>
+                <button type="button" class="ad-sku-btn" onclick="selectFloatySku('Deluxe Valve + Dairy Refill', '$329.99', this)">
+                  <div class="sku-name">Deluxe + Cream Kit</div>
+                  <div class="sku-price">$329.99</div>
+                </button>
+              </div>
+
+              <button type="button" class="ad-cta-btn" onclick="orderFloaty()">
+                🌭 Order <span id="adSelectedName">Solo Holy Glizzy Floaty</span> — <span id="adSelectedPrice">$149.99</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TWO ADDITIONAL EMBEDDED COMMERCIAL DEMO VIDEOS (s8RDU.mp4 & fNpsr.mp4) -->
+          <div class="ad-demos-bar">
+            <div class="ad-demos-head">
+              <span>🎬 WATCH THE LIVE FEATURE DEMONSTRATION SPOTS</span>
+              <span style="color:var(--dark-muted);">2 BONUS POOL-TESTED COMMERCIALS</span>
+            </div>
+            <div class="ad-demos-grid">
+              <div class="video-shell" style="border-color:rgba(245,158,11,0.4);">
+                <div class="video-topbar">
+                  <span style="color:#FDE047; font-weight:700;">AD DEMO 01 // STEALTH RED ARMREST BUTTON™</span>
+                  <span>00:14 • AUDIO</span>
+                </div>
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  style="width:100%; max-height:320px; background:#000;"
+                >
+                  <source src="s8RDU.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video playback.
+                </video>
+                <div class="video-caption-bar">
+                  <strong style="color:#fff;">One Tap, Instant Crowd Chaos:</strong> Press the recessed red armrest button to launch a high-pressure creamy arc across the entire pool deck.
+                </div>
+              </div>
+
+              <div class="video-shell" style="border-color:rgba(245,158,11,0.4);">
+                <div class="video-topbar">
+                  <span style="color:#FDE047; font-weight:700;">AD DEMO 02 // HALO-TOP EXPLOSIVE GEYSER VALVE™</span>
+                  <span>00:14 • AUDIO</span>
+                </div>
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="CleanShot%202026-12-10%20at%2010.36.17%20AM.jpg"
+                  style="width:100%; max-height:320px; background:#000;"
+                >
+                  <source src="fNpsr.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video playback.
+                </video>
+                <div class="video-caption-bar">
+                  <strong style="color:#fff;">Zero-Deflation Eruption:</strong> Watch the golden halo detonate in a majestic arc of creamy sauce while keeping both riders calmly afloat.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- ACT IV: GAUSSIAN SPLAT MARSHMALLOWS — EMOTIONAL CLOSE-UP ESSAY        -->
+    <!-- ===================================================================== -->
+    <section class="band-dark" id="act-marshmallow">
+      <div class="band-dark-inner">
+        <div class="sec-header">
+          <div>
+            <div class="sec-kicker">Act IV — The Uniform Shifts</div>
+            <h2>Dressed as “Gaussian Splat Marshmallows”: The Unmistakable Human Toll</h2>
+          </div>
+          <p class="sec-lead">
+            Ditching black hoodies for surreal, bulbous white mascot suits dubbed <strong>“Gaussian Splat Marshmallows,”</strong> the crew turned viral pranks into harrowing close-range humiliation now central to felony mischief filings.
+          </p>
+        </div>
+
+        <div class="marshmallow-showcase">
+          <!-- EMBEDDED VIDEO EXHIBIT V-02 (a2XcX.mp4) -->
+          <div class="video-shell">
+            <div class="video-topbar">
+              <span style="color:#FCA5A5; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+                <span class="live-dot" style="background:#EF4444;"></span> EXHIBIT V-03 // MARSHMALLOW STRIKE VIDEO
+              </span>
+              <span>00:15 • AUDIO</span>
+            </div>
+            <video
+              id="marshmallowVideo"
+              controls
+              playsinline
+              preload="metadata"
+              poster="Gemini_Generated_Image_g708h4g708h4g708%20(1).jpeg"
+              style="max-height: 540px; width: 100%; background:#000;"
+            >
+              <source src="a2XcX.mp4" type="video/mp4" />
+              Your browser does not support embedded HTML5 video playback.
+            </video>
+            <div class="video-caption-bar">
+              <strong style="color:#fff;">Point-Blank Follow-Up Clip:</strong> Press play to watch the silent Gaussian Splat Marshmallow operative unleash a sustained secondary stream of heavy cream across the crying poolside victim.
+            </div>
+          </div>
+
+          <figure>
+            <div class="photo-box" onclick="openLightbox('marshmallow_closeup1')">
+              <span class="exhibit-tag">Exhibit 19 // Point-Blank Poolside Strike</span>
+              <img src="Gemini_Generated_Image_g708h4g708h4g708.jpeg" alt="Close-up of a distraught poolside victim drenched in cream as a mesh-visored white Gaussian Splat Marshmallow operative fires a dairy tank." />
+              <span class="zoom-hint">Inspect full frame</span>
+            </div>
+            <figcaption><strong>Visceral Shock:</strong> A mesh-visored Marshmallow operative blasts heavy cream at point-blank range while poolside peers hold up phones inches away.</figcaption>
+          </figure>
+
+          <figure>
+            <div class="photo-box" onclick="openLightbox('marshmallow_closeup2')">
+              <span class="exhibit-tag">Exhibit 20 // Aftermath Portrait</span>
+              <img src="Gemini_Generated_Image_g708h4g708h4g708%20(1).jpeg" alt="Portrait of a tearful victim wiping heavy cream from her eyes as the silent white Marshmallow operative stands behind her with the dairy canister." />
+              <span class="zoom-hint">Inspect full frame</span>
+            </div>
+            <figcaption><strong>The Silent Loom:</strong> Moments before Exhibit V-03 begins rolling, the victim wipes clotted cream from her eyes as the silent white mascot steps forward.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ACT V: UNDERCOVER INTERNAL SPY UNMASKED                               -->
+    <!-- ===================================================================== -->
+    <section class="band-light" id="act-spy">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Act V — The Inside Job</div>
+          <h2>“Who’s Your Daddy?!”: Undercover Mole Unmasked Inside Sorority Row</h2>
+        </div>
+        <p class="sec-lead">
+          How did Splat Master Flash know every private gate code and champagne countdown? Redacted Boulder PD files—strictly censored to stay 100% TV- and sponsor-safe—revealed an <strong>undercover male spy</strong> planted inside the house.
+        </p>
+      </div>
+
+      <div class="triptych">
+        <figure>
+          <div class="photo-box" onclick="openLightbox('interrogation')">
+            <span class="exhibit-tag">Exhibit 21 // Interrogation Room B</span>
+            <img src="Gemini_Generated_Image_8cx6gc8cx6gc8cx6.jpeg" alt="Boulder detectives questioning an expelled insider across a steel table with a tagged Evidence #04 dairy canister." />
+          </div>
+          <figcaption><strong>Behind Closed Doors:</strong> Detectives confront the expelled insider beside “Evidence #04 — Pres. Dairy Device” and the University Hill map.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-box" onclick="openLightbox('press_scrum')">
+            <span class="exhibit-tag">Exhibit 22 // 8:22 PM Press Scrum</span>
+            <img src="Gemini_Generated_Image_8cx6gc8cx6gc8cx6%20(1).jpeg" alt="Local news reporters swarming an expelled sorority member carrying a cardboard box at 8:22 PM on University Hill." />
+          </div>
+          <figcaption><strong>The 8:22 PM Walkout:</strong> Reporters swarm the sidewalk shouting the rapid-fire questions that instantly became campus catchphrases.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-box" onclick="openLightbox('spy_exposed')">
+            <span class="exhibit-tag red">Exhibit 23 // Broadcast-Safe Redaction</span>
+            <img src="Gemini_Generated_Image_t5moz8t5moz8t5mo.jpeg" alt="Boulder News 4 10:14 PM broadcast dossier showing the undercover male spy mugshot, org chart, and censored hallway evidence." />
+          </div>
+          <figcaption><strong>10:14 PM Dossier:</strong> News 4 aired the official infiltration chart alongside blurred hallway evidence for full stakeholder compliance.</figcaption>
+        </figure>
+      </div>
+
+      <div class="scrum-banner" role="region" aria-label="Press scrum soundbites">
+        <div class="scrum-quote">
+          <strong style="color:#F87171;">REPORTER 1 (BN4)</strong>
+          “Excuse me! How did you get that splat?! How did you smuggle that much heavy cream past the house mother?!”
+        </div>
+        <div class="scrum-quote">
+          <strong style="color:#38BDF8;">REPORTER 2 (K-TIPS)</strong>
+          “How did you get <em>that much</em> splat pressure in a portable tank?! Are you running CO₂ or food-grade nitrogen?!”
+        </div>
+        <div class="scrum-quote">
+          <strong style="color:#FBBF24;">REPORTER 3 (VIRAL CLIP)</strong>
+          “Who do you work for?! Does Splat Master Flash sign your checks?! <em>WHO’S YOUR DADDY?!</em>”
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ACT VI: DRY-CLEANING CONSPIRACY + MOUSE-HOVER UV BLACKLIGHT SCANNER!  -->
+    <!-- ===================================================================== -->
+    <section class="band-dark" id="act-racket">
+      <div class="band-dark-inner">
+        <div class="sec-header">
+          <div>
+            <div class="sec-kicker">Act VI — Follow the Suds ($10.4M Racket &amp; UV Forensics)</div>
+            <h2>The Dry-Cleaning Conspiracy — Hover to Scan the Gown Under 365nm UV</h2>
+          </div>
+          <p class="sec-lead">
+            After smiling marshmallows hit a packed nightclub and a Parents’ Weekend steakhouse—where Table 12’s parents <em>conveniently</em> owned a dry-cleaning chain—detectives probed a struggling cleaners cartel printing <strong>“Splat Removal Specialists”</strong> signs 48 hours <em>before</em> the spree began.
+          </p>
+        </div>
+
+        <!-- CENTERPIECE: REAL DRY-CLEANER PHOTO WITH INTERACTIVE MOUSE-HOVER UV BLACKLIGHT REVEAL! -->
+        <div class="uv-centerpiece">
+          <div>
+            <div class="uv-scanner-wrap" id="uvScanner" aria-label="Interactive 365nm UV Blacklight Dress Scanner. Move mouse or finger across the dry-cleaner dress to reveal hidden fluorescent dairy splats.">
+              <span class="exhibit-tag" style="border-color:rgba(0,245,212,0.5); color:var(--uv-cyan);">
+                🔦 INTERACTIVE EXHIBIT 28 // HOVER CURSOR OVER DRESS TO REVEAL SPLATS
+              </span>
+
+              <!-- Base Layer: Normal Dim Counter Light -->
+              <img
+                class="uv-layer-normal"
+                src="Gemini_Generated_Image_ah61huah61huah61.jpeg"
+                alt="University Hill dry cleaner technician inspecting a formal gown under normal counter light"
+                draggable="false"
+              />
+              <div class="uv-normal-veil" aria-hidden="true"></div>
+
+              <!-- Revealed Layer: 365nm UV Fluorescence clipped dynamically to cursor! -->
+              <img
+                class="uv-layer-glow"
+                src="Gemini_Generated_Image_ah61huah61huah61.jpeg"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
+
+              <!-- Glowing UV Wand Spotlight Ring -->
+              <div class="uv-beam-ring" id="uvBeamRing" aria-hidden="true"></div>
+
+              <!-- Live Spectrometer HUD -->
+              <div class="uv-hud-bar">
+                <span class="uv-hud-status" id="uvHudStatus">● MOVE MOUSE OVER DRESS — 365nm UV WAND READY</span>
+                <span class="uv-hud-coords" id="uvHudCoords">X: 52% • Y: 54% • 525nm PEAK</span>
+              </div>
+            </div>
+            <figcaption style="margin-top:10px;">
+              <strong>Inside the University Hill Cleaners:</strong> Under ordinary counter lamps, blotted silk hides the hit. Sweep your mouse (or drag your finger) across the hanging gown above to expose the glowing cyan-green riboflavin and 38%-butterfat casein splatter beneath the suspiciously pre-printed <em>“Splat Removal &amp; Restoration Specialists”</em> sign.
+            </figcaption>
+          </div>
+
+          <div class="uv-sidebar">
+            <div class="uv-control-card">
+              <div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--uv-cyan); letter-spacing:0.09em; text-transform:uppercase; font-weight:700;">
+                365nm Blacklight Dress Kit // Live Control
+              </div>
+              <div class="uv-mode-btns">
+                <button type="button" class="uv-action-btn active" id="btnUvHover" onclick="setUvMode('hover')">🔦 Hover Wand</button>
+                <button type="button" class="uv-action-btn" id="btnUvFlood" onclick="setUvMode('flood')">⚡ Full UV Flood</button>
+              </div>
+              <div class="uv-meter"><span class="k">SCANNER STATE</span><span class="v hit" id="mState">HOVER OVER GOWN</span></div>
+              <div class="uv-meter"><span class="k">RIBOFLAVIN PEAK</span><span class="v hit" id="mPeak">525nm NEON CYAN</span></div>
+              <div class="uv-meter"><span class="k">DAIRY RATIO</span><span class="v">50% WHOLE / 50% CREAM</span></div>
+              <div class="uv-meter"><span class="k">RUSH INVOICE</span><span class="v" style="color:#FCA5A5;">$1,480.00 / GOWN</span></div>
+              <div class="uv-meter"><span class="k">SIGN PRINTED</span><span class="v" style="color:var(--gold-bright);">48 HRS PRE-SPREE</span></div>
+              <button type="button" class="dark-pill" style="width:100%; margin-top:12px;" onclick="openLightbox('uv_raw')">
+                ⤢ Inspect Full-Resolution Lab Photo
+              </button>
+            </div>
+
+            <!-- Companion Broadcast-Redacted UV Dry Cleaner Exhibit (Exhibit 29 visibly embedded!) -->
+            <figure class="uv-broadcast-companion">
+              <div class="photo-box" onclick="openLightbox('uv_redacted')" style="border-radius:0;">
+                <span class="exhibit-tag red">Exhibit 29 // BN4 10:18 PM Redacted</span>
+                <img src="Gemini_Generated_Image_mkl2yjmkl2yjmkl2.jpeg" alt="Broadcast-redacted Boulder News 4 10:18 PM frame of the UV blacklight dry cleaner investigation." />
+              </div>
+              <figcaption style="padding:10px 14px; margin:0;">
+                <strong>Aired at 10:18 PM:</strong> The redacted News 4 broadcast frame from the same dry-cleaner counter showing Case File #9422’s $10M+ clipboard.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- NIGHTCLUB & PARENTS' WEEKEND: BOTH RAW & BROADCAST-REDACTED VISIBLY SIDE-BY-SIDE (Exhibits 24–27!) -->
+        <div class="racket-pairs-grid">
+          <div class="pair-block">
+            <div class="pair-block-head">
+              <span>EXHIBITS 24 &amp; 25 // NIGHTCLUB VIP AMBUSH (11:14 PM)</span>
+              <span style="color:var(--dark-muted);">RAW vs. TV REDACTED</span>
+            </div>
+            <div class="pair-split">
+              <div class="pane" onclick="openLightbox('nightclub_raw')">
+                <span class="exhibit-tag">Raw Evidence</span>
+                <img src="Gemini_Generated_Image_ah61huah61huah61%20(2).jpeg" alt="Raw photo of smiling Marshmallow mascot blasting sequined nightclub guests under purple lasers." />
+              </div>
+              <div class="pane" onclick="openLightbox('nightclub_redacted')">
+                <span class="exhibit-tag red">11:14 PM Redacted</span>
+                <img src="Gemini_Generated_Image_mkl2yjmkl2yjmkl2%20(2).jpeg" alt="Broadcast redacted Boulder News 4 frame of the nightclub marshmallow splat attack." />
+              </div>
+            </div>
+            <div class="pair-cap">
+              <strong>Friday Night VIP Floor:</strong> A seven-foot smiling marshmallow materialized beneath purple lasers, coating velvet booths and sequined couture—aired heavily pixelated during the 11 PM special.
+            </div>
+          </div>
+
+          <div class="pair-block">
+            <div class="pair-block-head">
+              <span>EXHIBITS 26 &amp; 27 // PARENTS’ WEEKEND STEAKHOUSE (9:14 PM)</span>
+              <span style="color:var(--dark-muted);">RAW vs. TV REDACTED</span>
+            </div>
+            <div class="pair-split">
+              <div class="pane" onclick="openLightbox('restaurant_raw')">
+                <span class="exhibit-tag">Raw Evidence</span>
+                <img src="Gemini_Generated_Image_ah61huah61huah61%20(1).jpeg" alt="Raw photo of smiling Marshmallow mascot spraying a horrified Parents Weekend family at dinner." />
+              </div>
+              <div class="pane" onclick="openLightbox('restaurant_redacted')">
+                <span class="exhibit-tag red">9:14 PM Redacted</span>
+                <img src="Gemini_Generated_Image_mkl2yjmkl2yjmkl2%20(1).jpeg" alt="Broadcast redacted Boulder News 4 frame of the Parents Weekend steakhouse ambush." />
+              </div>
+            </div>
+            <div class="pair-cap">
+              <strong>Table 12’s Suspicious Relief:</strong> Visiting parents blasted over filet mignon happened to own a dry-cleaning chain—handing out <em>“20% Off Splat Extraction”</em> cards before napkins hit the floor.
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual $10.42M Damage Ledger Strip -->
+        <div class="ledger-strip">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.66rem; color:var(--dark-muted); text-transform:uppercase; letter-spacing:0.08em;">Audited Citywide Claims</div>
+            <div style="font-family:var(--font-mono); font-size:1.7rem; font-weight:900; color:#F87171; font-variant-numeric:tabular-nums;">$10,420,000+</div>
+          </div>
+          <div class="ledger-bars">
+            <div>
+              <div class="lbar-top"><span>Homecoming &amp; Club Couture</span><span class="amt">$4.8M</span></div>
+              <div class="lbar-track"><div class="lbar-fill" style="width:46%; background:var(--crimson-bright);"></div></div>
+            </div>
+            <div>
+              <div class="lbar-top"><span>Parents’ Wknd Suits &amp; Linens</span><span class="amt">$3.1M</span></div>
+              <div class="lbar-track"><div class="lbar-fill" style="width:30%; background:#38BDF8;"></div></div>
+            </div>
+            <div>
+              <div class="lbar-top"><span>11 Sororities &amp; UV Forensics</span><span class="amt">$2.52M</span></div>
+              <div class="lbar-track"><div class="lbar-fill" style="width:24%; background:var(--gold-bright);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ACT VII: VICTIM GOFUNDME RELIEF & CITIZEN VIDEO TIP LINE              -->
+    <!-- ===================================================================== -->
+    <section class="band-light" id="act-relief">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Act VII — Recovery &amp; Citizen Intake</div>
+          <h2>“Lifestyles of the Rich and Splatted”: The $10M Couture GoFundMe &amp; Tip Line</h2>
+        </div>
+        <p class="sec-lead">
+          To help targeted University Hill elites move on with their designer wardrobes and lavish lifestyles, victims launched an urgent crowdfunding relief drive—while detectives keep collecting 4K sightings.
+        </p>
+      </div>
+
+      <div class="relief-grid">
+        <!-- Satirical GoFundMe Campaign -->
+        <div class="gofundme-card">
+          <div class="gfm-topbar">
+            <span>💚 SATIRICAL RELIEF FUND // COUTURE &amp; LAVISH LIFESTYLE RECOVERY</span>
+            <span>UNIVERSITY HILL SILK COALITION</span>
+          </div>
+          <div class="gfm-body">
+            <h3 class="gfm-title">Emergency Splat Relief: Restoring Expensive Clothes &amp; Lavish Lives</h3>
+            <p class="gfm-copy">
+              Every satirical dollar helps afflicted VIPs recover from catastrophic heavy-cream exposure—covering rush 365nm UV certification, sequined Homecoming replacements, and marshmallow-free bottle service.
+            </p>
+            <div class="gfm-raised" id="gfmRaisedDisplay">$4,812,450</div>
+            <div class="gfm-goal">raised of <strong>$10,400,000</strong> goal • <span id="gfmDonorCount">3,418</span> patrons</div>
+            <div class="gfm-progress-bg"><div class="gfm-progress-fill" id="gfmProgressFill"></div></div>
+
+            <div class="gfm-tiers">
+              <button type="button" class="gfm-tier-btn selected" onclick="selectTier(250, 'Emergency Silk Spot-Treatment', this)">
+                <div class="gfm-tier-amt">$250</div><div class="gfm-tier-desc">Silk Spot-Treatment</div>
+              </button>
+              <button type="button" class="gfm-tier-btn" onclick="selectTier(1480, 'Rush 365nm UV Certification', this)">
+                <div class="gfm-tier-amt">$1,480</div><div class="gfm-tier-desc">Rush 365nm UV Scan</div>
+              </button>
+              <button type="button" class="gfm-tier-btn" onclick="selectTier(5000, 'Sequined Gown & Champagne Kit', this)">
+                <div class="gfm-tier-amt">$5,000</div><div class="gfm-tier-desc">Gown &amp; Champagne Kit</div>
+              </button>
+              <button type="button" class="gfm-tier-btn" onclick="selectTier(25000, 'Marshmallow-Free VIP Detail', this)">
+                <div class="gfm-tier-amt">$25,000</div><div class="gfm-tier-desc">Marshmallow-Free VIP</div>
+              </button>
+            </div>
+            <button type="button" class="gfm-donate-btn" onclick="submitSatiricalPledge()">
+              Pledge Satirical Relief (<span id="selectedTierLabel">$250</span>)
+            </button>
+
+            <div class="donor-list" id="gfmDonorList">
+              <div class="donor-item">
+                <div class="donor-top"><span>Anonymous Dad (Table 12)</span><span class="amt">$5,000</span></div>
+                <div class="donor-msg">“Terrible tragedy! Also my cleaners on Arapahoe Ave are open until 9 PM for rush casein extraction.”</div>
+              </div>
+              <div class="donor-item">
+                <div class="donor-top"><span>Church of the Holy Glizzy</span><span class="amt">$1,480</span></div>
+                <div class="donor-msg">“May your sequins stay dry and your mustard remain un-creamed.”</div>
+              </div>
+              <div class="donor-item">
+                <div class="donor-top"><span>Bystander With iPhone 16 Pro</span><span class="amt">$250</span></div>
+                <div class="donor-msg">“Sorry I didn’t stop the marshmallow, Detective Cole told me to shoot in horizontal 4K.”</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Citizen Video Tip Line -->
+        <div class="tip-panel">
+          <div style="font-family:var(--font-mono); font-size:0.66rem; color:var(--crimson); font-weight:700; text-transform:uppercase; letter-spacing:0.09em;">
+            Boulder PD × News 4 Joint Portal • 1-800-555-TIPS
+          </div>
+          <h3>Submit Citizen Footage or Sighting</h3>
+          <form onsubmit="submitTip(event)">
+            <label class="field-label" for="tipLoc">Location</label>
+            <select id="tipLoc" class="field-input">
+              <option value="UNIVERSITY HILL">University Hill (Sorority Row / Pool Deck)</option>
+              <option value="PEARL ST PLAZA">Pearl Street Mall / Downtown Plaza</option>
+              <option value="NIGHTCLUB VIP">Downtown Nightclub VIP Booth</option>
+              <option value="PARENTS WKND">Parents’ Weekend Steakhouse</option>
+              <option value="DRY CLEANERS">Suspicious Dry-Cleaning Counter</option>
+            </select>
+            <label class="field-label" for="tipDetails">Eyewitness Details</label>
+            <input id="tipDetails" type="text" required maxlength="140" class="field-input" placeholder="Marshmallow suit sighted loading heavy cream crates..." />
+            <label class="field-label" for="tipBill">Estimated Cleaning Claim</label>
+            <input id="tipBill" type="text" value="$1,850" class="field-input" style="font-family:var(--font-mono);" />
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:10px; margin-top:12px;">
+              Transmit Redacted Tip to Newsroom
+            </button>
+          </form>
+
+          <div id="tipFeed" style="margin-top:14px;">
+            <div class="feed-card">
+              <div class="feed-meta"><span>CLIP #8812 • PEARL ST</span><strong>VERIFIED DAIRY</strong></div>
+              <p class="feed-quote">“Hooded sprayer stepped out behind the transit kiosk and nailed a commuter’s khaki jacket while twelve of us filmed in 4K.”</p>
+            </div>
+            <div class="feed-card">
+              <div class="feed-meta"><span>CLIP #8849 • THE HILL</span><strong>GLIZZY SHRINE</strong></div>
+              <p class="feed-quote">“Dual canisters hit the Homecoming Hot Dog table seconds after everyone shouted ‘Praise the Glizzy!’”</p>
+            </div>
+            <div class="feed-card">
+              <div class="feed-meta"><span>CLIP #8903 • STEAKHOUSE</span><strong>PARENTS WKND • $4,200</strong></div>
+              <p class="feed-quote">“Giant smiling marshmallow ambushed Table 12. Dad handed out 20%-off dry-cleaning cards immediately.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff;">BOULDER NEWS 4 INVESTIGATES</strong> • Special Visual Report (Case #9422-CU)<br />
+        <span style="font-size:0.74rem;">Fictitious satirical multimedia investigative showcase. All 30 forensic photographs and all 6 exclusive videos embedded.</span>
+      </div>
+      <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold-bright);">
+        TIP LINE: 1-800-555-TIPS • STAY DRY, BOULDER
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULLSCREEN PHOTO LIGHTBOX -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Full resolution evidence exhibit" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lbCounter">EXHIBIT 01 / 29</span>
+        <button type="button" class="dark-pill" onclick="closeLightbox()">✕ Close (Esc)</button>
+      </div>
+      <div class="lightbox-media"><img id="lbImage" src="" alt="" /></div>
+      <div class="lightbox-caption">
+        <div>
+          <strong id="lbTitle" style="color:#fff; display:block; margin-bottom:2px;"></strong>
+          <span id="lbDesc"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-shrink:0;">
+          <button type="button" class="dark-pill" onclick="stepLightbox(-1)">← Prev</button>
+          <button type="button" class="dark-pill" onclick="stepLightbox(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDIO A TELEPROMPTER MODAL -->
+  <div id="prompterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Studio A Broadcast Teleprompter" onclick="if(event.target===this) closePrompter()">
+    <div class="prompter-shell">
+      <div class="prompter-toolbar">
+        <span style="background:var(--crimson); color:#fff; font-family:var(--font-mono); font-size:0.7rem; font-weight:700; padding:4px 9px; border-radius:3px;">STUDIO A TELEPROMPTER • FULL SCRIPT</span>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="dark-pill active" id="btnPrompterPlay" onclick="togglePrompterScroll()">▶ Auto-Scroll</button>
+          <button type="button" class="dark-pill" onclick="setPrompterSpeed(1)" id="spd1">1x</button>
+          <button type="button" class="dark-pill" onclick="setPrompterSpeed(2)" id="spd2">2x</button>
+          <button type="button" class="dark-pill" onclick="setPrompterSpeed(3)" id="spd3">3x</button>
+          <button type="button" class="dark-pill" onclick="resetPrompter()">↺ Top</button>
+          <button type="button" class="dark-pill" onclick="copyPrompterScript()">📋 Copy</button>
+          <button type="button" class="dark-pill" onclick="closePrompter()">✕ Close</button>
+        </div>
+      </div>
+      <div class="prompter-viewport" id="prompterViewport">
+        <div class="prompter-segment">
+          <div class="prompter-cue">[SEGMENT 1 // STUDIO DESK COLD OPEN]</div>
+          <p class="prompter-line"><span class="prompter-speaker">DANA VANCE (CAM 1):</span>Good evening. Tonight, downtown commuters and CU Boulder students are keeping one eye on the sidewalk and the other on their dry-cleaning bills, as police hunt for the Splat Kings—led by Splat Master Flash.</p>
+          <p class="prompter-line"><span class="prompter-speaker">MARCUS STERLING (CAM 2):</span>Operatives dressed as giant Gaussian Splat Marshmallows blast unsuspecting targets with 95-PSI whole milk and heavy cream—and detectives accidentally deputized the whole city as their camera crew by urging witnesses to “never intervene, just film and send it to 1-800-555-TIPS.”</p>
+        </div>
+        <div class="prompter-segment" style="border-left-color:var(--gold-bright);">
+          <div class="prompter-cue">[SEGMENT 2 // UNIVERSITY HILL 11-CHAPTER SWEEP &amp; HOT DOG JESUS POOL PARTY]</div>
+          <p class="prompter-line"><span class="prompter-speaker">CHLOE RAMIREZ (LIVE ON THE HILL):</span>From Alpha Chi Omega on 12th to Pi Beta Phi on 11th, all eleven CU sororities were struck in four hours—peaking at a Homecoming pool party where revelers chanted “Praise the Glizzy!” around a candlelit Hot Dog Jesus shrine right as heavy cream flew.</p>
+        </div>
+        <div class="prompter-segment" style="border-left-color:#38BDF8;">
+          <div class="prompter-cue">[SEGMENT 3 // UNDERCOVER MOLE EXPOSED &amp; 8:22 PM SCRUM]</div>
+          <p class="prompter-line"><span class="prompter-speaker">CHLOE RAMIREZ:</span>Redacted Boulder PD files confirm an undercover male spy infiltrated Greek life to unlock side gates. Outside, reporters shouted: “How did you get that much splat?! Who do you work for?! WHO’S YOUR DADDY?!”</p>
+        </div>
+        <div class="prompter-segment" style="border-left-color:#A855F7;">
+          <div class="prompter-cue">[SEGMENT 4 // $10.4M DRY-CLEANING RACKET, UV BLACKLIGHTS &amp; GOFUNDME]</div>
+          <p class="prompter-line"><span class="prompter-speaker">DANA VANCE &amp; MARCUS STERLING:</span>With nightclub and Parents’ Weekend strikes pushing dry-cleaning bills past $10.4 million—and victims launching a relief GoFundMe—detectives are probing whether struggling local cleaners bankrolled Splat Master Flash and scanned silk gowns under 365nm UV blacklights. Good night—and stay dry, Boulder.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       COMPLETE 11-CHAPTER UNIVERSITY HILL DATA + MASTER 29-IMAGE GALLERY
+       ========================================================================= */
+    const CHAPTERS = [
+      { id:'axo', lbKey:'ch_axo', greek:'ΑΧΩ', name:'Alpha Chi Omega', type:'primary', address:'1162 12th St', time:'12:14 PM', damage:'$142,000', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(10).jpeg', desc:'Opening midday ambush on 12th St brick walkway with Flatirons rising behind.' },
+      { id:'aphi', lbKey:'ch_aphi', greek:'ΑΦ', name:'Alpha Phi', type:'primary', address:'1015 15th St', time:'12:38 PM', damage:'$168,500', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(9).jpeg', desc:'Tudor brick walkway strike filmed from elevated porch steps by eight witnesses.' },
+      { id:'chio', lbKey:'ch_chio', greek:'ΧΩ', name:'Chi Omega', type:'primary', address:'1012 14th St', time:'1:05 PM', damage:'$119,000', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(8).jpeg', desc:'Hit-and-run operative pivoted mid-stream and sprinted northbound down 14th St.' },
+      { id:'tridelt', lbKey:'ch_tridelt', greek:'ΔΔΔ', name:'Delta Delta Delta', type:'primary', address:'1025 15th St', time:'1:29 PM', damage:'$154,200', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(7).jpeg', desc:'Compact pressurized whipper burst beside bike racks; 38% butterfat confirmed.' },
+      { id:'dg', lbKey:'ch_dg', greek:'ΔΓ', name:'Delta Gamma', type:'primary', address:'1128 Pennsylvania Ave', time:'1:52 PM', damage:'$189,000', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(6).jpeg', desc:'Broad-daylight blast outside the two-story white portico columns on Pennsylvania Ave.' },
+      { id:'gphib', lbKey:'ch_gphib', greek:'ΓΦΒ', name:'Gamma Phi Beta', type:'primary', address:'935 16th St', time:'2:15 PM', damage:'$137,800', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(5).jpeg', desc:'Masked sprayer caught mid-plume on 16th St while porch onlookers recorded in unison.' },
+      { id:'theta', lbKey:'ch_theta', greek:'ΚΑΘ', name:'Kappa Alpha Theta', type:'primary', address:'1333 University Ave', time:'2:44 PM', damage:'$128,400', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(4).jpeg', desc:'Street-level ambush outside limestone archway as pedestrians filmed from both flanks.' },
+      { id:'kbg', lbKey:'ch_kbg', greek:'ΚΒΓ', name:'Kappa Beta Gamma', type:'associate', address:'Associate Chapter', time:'3:08 PM', damage:'$94,500', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(3).jpeg', desc:'Associate chapter walkway targeted, proving every recognized house was on the list.' },
+      { id:'kkg', lbKey:'ch_kkg', greek:'ΚΚΓ', name:'Kappa Kappa Gamma', type:'primary', address:'1134 University Ave', time:'3:31 PM', damage:'$176,000', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(2).jpeg', desc:'Flagstone walkway ambush; witnesses noted an idling dry-cleaning van half a block east.' },
+      { id:'phisig', lbKey:'ch_phisig', greek:'ΦΣΡ', name:'Phi Sigma Rho', type:'associate', address:'Associate Chapter', time:'3:55 PM', damage:'$98,200', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5%20(1).jpeg', desc:'STEM associate chapter members calculated nozzle exit velocity at 41 ft/sec from video.' },
+      { id:'piphi', lbKey:'ch_piphi', greek:'ΠΒΦ', name:'Pi Beta Phi', type:'primary', address:'890 11th St', time:'4:18 PM', damage:'$210,000', img:'Gemini_Generated_Image_t1g5fqt1g5fqt1g5.jpeg', desc:'Daytime sweep finale beneath white columns on 11th St, minutes before the pool party siege.' }
+    ];
+
+    const GALLERY = [
+      { key:'y75f2r_street', title:'Exhibit 01 — Downtown Plaza Ground Zero', desc:'Commuter hit point-blank with 95-PSI heavy cream while twelve bystanders film in unison.', src:'Gemini_Generated_Image_y75f2ry75f2ry75f%20(1).jpeg' },
+      { key:'y75f2r_quad', title:'Exhibit 02 — BN4 5:14 PM Citizen Tip Quad', desc:'Four-panel live broadcast grid compiling downtown citizen video submissions.', src:'Gemini_Generated_Image_y75f2ry75f2ry75f.jpeg' },
+      ...CHAPTERS.map((ch, i) => ({
+        key: ch.lbKey,
+        title: `Exhibit ${String(i + 3).padStart(2, '0')} — ${ch.name} (${ch.greek}) • ${ch.time}`,
+        desc: `${ch.address} — ${ch.desc} (Cleaning claim: ${ch.damage})`,
+        src: ch.img
+      })),
+      { key:'glizzy_shrine', title:'Exhibit 14 — “Hot Dog Jesus / Holy Glizzy” Shrine', desc:'Candlelit poolside altar struck by pressurized cream during Homecoming night.', src:'Gemini_Generated_Image_8cx6gc8cx6gc8cx6%20(2).jpeg' },
+      { key:'hotdog_contest', title:'Exhibit 15 — Annual Hot Dog Eating Contest Breach', desc:'Dual hooded operatives drench hot-dog trays and champagne while partygoers record.', src:'Gemini_Generated_Image_8cx6gc8cx6gc8cx6%20(3).jpeg' },
+      { key:'pool_broadcast', title:'Exhibit 16 — BN4 Live 4:32 PM Daytime Pool Attack', desc:'Breaking news broadcast of the afternoon pool ambush beneath the Flatirons.', src:'Gemini_Generated_Image_muym3emuym3emuym.jpeg' },
+      { key:'pool_raw', title:'Exhibit 17 — Daytime Pool Deck Raw Citizen Still', desc:'Balaclava-clad sprayer firing directly into the shallow end past Hot Dog Jesus floaties.', src:'Gemini_Generated_Image_vlr5afvlr5afvlr5.jpeg' },
+      { key:'glizzy_crop', title:'Exhibit 18 — Twin “Hot Dog Jesus” Pool Floaties (Product & Forensic View)', desc:'Twin haloed inflatable frankfurter pool lounges floating side-by-side at the University Hill pool party.', src:'CleanShot%202026-12-10%20at%2010.36.17%20AM.jpg' },
+      { key:'ad_solo_floaty', title:'Sponsored Exhibit 18-B — Hot Dog Jesus “Holy Glizzy” Solo Pool Floaty', desc:'Close-up product photograph from the sponsored Hot Dog Jesus Aquatics LLC advertisement.', src:'CleanShot%202026-12-10%20at%2012.03.23%20PM.jpg' },
+      { key:'marshmallow_closeup1', title:'Exhibit 19 — Gaussian Splat Marshmallow Point-Blank Strike', desc:'Close-up of a distraught victim drenched in heavy cream beside a mesh-visored marshmallow operative.', src:'Gemini_Generated_Image_g708h4g708h4g708.jpeg' },
+      { key:'marshmallow_closeup2', title:'Exhibit 20 — Emotional Aftermath Portrait', desc:'Victim wiping clotted cream from her eyes as the silent white marshmallow figure looms behind.', src:'Gemini_Generated_Image_g708h4g708h4g708%20(1).jpeg' },
+      { key:'interrogation', title:'Exhibit 21 — Boulder PD Interrogation Room B', desc:'Detectives question the expelled insider beside tagged Evidence #04 dairy canister.', src:'Gemini_Generated_Image_8cx6gc8cx6gc8cx6.jpeg' },
+      { key:'press_scrum', title:'Exhibit 22 — 8:22 PM University Hill Press Scrum', desc:'TV reporters surround the expelled member shouting “How did you get that much splat? Who do you work for?”', src:'Gemini_Generated_Image_8cx6gc8cx6gc8cx6%20(1).jpeg' },
+      { key:'spy_exposed', title:'Exhibit 23 — 10:14 PM Broadcast Dossier: Male Spy Exposed', desc:'Broadcast-safe BN4 graphic showing male operative mugshot, org chart, and censored hallway still.', src:'Gemini_Generated_Image_t5moz8t5moz8t5mo.jpeg' },
+      { key:'nightclub_raw', title:'Exhibit 24 — Nightclub VIP Ambush (Raw Evidence)', desc:'Smiling Marshmallow mascot drenching sequined clubgoers under purple lasers.', src:'Gemini_Generated_Image_ah61huah61huah61%20(2).jpeg' },
+      { key:'nightclub_redacted', title:'Exhibit 25 — Nightclub VIP Ambush (11:14 PM TV Redacted)', desc:'Pixelated broadcast-safe frame aired during the BN4 11 PM sweeps special.', src:'Gemini_Generated_Image_mkl2yjmkl2yjmkl2%20(2).jpeg' },
+      { key:'restaurant_raw', title:'Exhibit 26 — Parents’ Weekend Steakhouse (Raw Evidence)', desc:'Smiling Marshmallow operative blasting a horrified visiting family over filet mignon.', src:'Gemini_Generated_Image_ah61huah61huah61%20(1).jpeg' },
+      { key:'restaurant_redacted', title:'Exhibit 27 — Parents’ Weekend Steakhouse (9:14 PM TV Redacted)', desc:'Identities-redacted News 4 frame highlighting the suspected $10M dry-cleaning racket.', src:'Gemini_Generated_Image_mkl2yjmkl2yjmkl2%20(1).jpeg' },
+      { key:'uv_raw', title:'Exhibit 28 — 365nm UV Blacklight Dry-Cleaner Scan (Raw)', desc:'Technician in blue gloves sweeping UV wand over silk dress under “Splat Removal Specialists” sign.', src:'Gemini_Generated_Image_ah61huah61huah61.jpeg' },
+      { key:'uv_redacted', title:'Exhibit 29 — Blacklight Forensics (10:18 PM TV Redacted)', desc:'Broadcast-redacted Case File #9422 frame confirming neon cyan-green butterfat fluorescence.', src:'Gemini_Generated_Image_mkl2yjmkl2yjmkl2.jpeg' }
+    ];
+
+    /* -----------------------------------------------------------------------
+       1. RENDER ALL 11 SORORITY PHOTOS IMMEDIATELY ON WALL
+       ----------------------------------------------------------------------- */
+    function renderWall(filter = 'all') {
+      const items = filter === 'all' ? CHAPTERS : CHAPTERS.filter(c => c.type === filter);
+      const wall = document.getElementById('sororityWall');
+      wall.innerHTML = items.map((ch, idx) => `
+        <article class="house-card ${filter === 'all' && idx === 0 ? 'featured-wide' : ''}" onclick="openLightbox('${ch.lbKey}')">
+          <div class="house-img-wrap">
+            <span class="exhibit-tag">${ch.greek} • ${ch.time}</span>
+            <img src="${ch.img}" alt="${ch.name} sorority dairy ambush on University Hill" />
+          </div>
+          <div class="house-body">
+            <div>
+              <div class="house-top">
+                <span>${ch.address}</span>
+                <span>${ch.type === 'associate' ? 'ASSOCIATE' : 'PANHELLENIC'}</span>
+              </div>
+              <h3 class="house-name">${ch.name}</h3>
+              <p class="house-desc">${ch.desc}</p>
+            </div>
+            <div class="house-foot">
+              <span>EXHIBIT ${String(CHAPTERS.indexOf(ch) + 3).padStart(2, '0')}</span>
+              <span class="dmg">${ch.damage}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterWall(type) {
+      const map = { all: 'fltAll', primary: 'fltPrimary', associate: 'fltAssoc' };
+      Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle('active', k === type));
+      renderWall(type);
+    }
+
+    /* -----------------------------------------------------------------------
+       2. INTERACTIVE MOUSE-HOVER 365nm UV BLACKLIGHT DRESS SCANNER!
+       ----------------------------------------------------------------------- */
+    let uvMode = 'hover';
+    let uvUserMoved = false;
+    let uvIdleRAF = null;
+
+    function updateUvSpot(pxPct, pyPct) {
+      const el = document.getElementById('uvScanner');
+      el.style.setProperty('--uv-x', pxPct.toFixed(1) + '%');
+      el.style.setProperty('--uv-y', pyPct.toFixed(1) + '%');
+
+      // Check if cursor is hovering over the hanging dress splat zone (approx x: 37–64%, y: 26–85%)
+      const onDress = pxPct >= 36 && pxPct <= 65 && pyPct >= 26 && pyPct <= 86;
+      const hudStatus = document.getElementById('uvHudStatus');
+      const hudCoords = document.getElementById('uvHudCoords');
+      const mState = document.getElementById('mState');
+      const mPeak = document.getElementById('mPeak');
+
+      hudCoords.textContent = `X: ${Math.round(pxPct)}% • Y: ${Math.round(pyPct)}% • ${onDress ? '525nm PEAK' : 'AMBIENT'}`;
+      if (onDress) {
+        hudStatus.textContent = '⚠ POSITIVE DAIRY MATCH — RIBOFLAVIN & 38% BUTTERFAT FLUORESCENCE DETECTED';
+        hudStatus.style.color = '#39FF14';
+        mState.textContent = 'SPLAT CONFIRMED!';
+        mState.style.color = '#39FF14';
+        mPeak.textContent = '525nm NEON CYAN-GREEN';
+      } else {
+        hudStatus.textContent = '● 365nm UV WAND ACTIVE — SWEEP OVER SILK DRESS TO EXPOSE HIDDEN SPLATS';
+        hudStatus.style.color = '#00F5D4';
+        mState.textContent = 'SCANNING COUNTER';
+        mState.style.color = '#00F5D4';
+        mPeak.textContent = 'LOW BACKGROUND';
+      }
+    }
+
+    function setUvMode(mode) {
+      uvMode = mode;
+      const el = document.getElementById('uvScanner');
+      document.getElementById('btnUvHover').classList.toggle('active', mode === 'hover');
+      document.getElementById('btnUvFlood').classList.toggle('active', mode === 'flood');
+      el.classList.toggle('flood-on', mode === 'flood');
+
+      if (mode === 'flood') {
+        document.getElementById('uvHudStatus').textContent = '⚡ FULL 365nm UV FLOODLIGHT LOCKED ON — COMPLETE SPLAT PATTERN EXPOSED';
+        document.getElementById('uvHudStatus').style.color = '#39FF14';
+        document.getElementById('mState').textContent = 'FULL UV FLOOD ON';
+        document.getElementById('mState').style.color = '#39FF14';
+      } else {
+        updateUvSpot(52, 56);
+      }
+    }
+
+    function initUvScanner() {
+      const el = document.getElementById('uvScanner');
+
+      const handlePointer = (clientX, clientY) => {
+        if (uvMode !== 'hover') return;
+        uvUserMoved = true;
+        const rect = el.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+        updateUvSpot(x, y);
+      };
+
+      el.addEventListener('mousemove', (e) => handlePointer(e.clientX, e.clientY));
+      el.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      el.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+          handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      // Gentle figure-8 UV wand preview over the dress before user interacts
+      let t = 0;
+      const animateIdle = () => {
+        if (!uvUserMoved && uvMode === 'hover') {
+          t += 0.018;
+          const x = 51.5 + Math.sin(t) * 6.5;
+          const y = 55 + Math.sin(t * 2) * 10;
+          updateUvSpot(x, y);
+          uvIdleRAF = requestAnimationFrame(animateIdle);
+        }
+      };
+      uvIdleRAF = requestAnimationFrame(animateIdle);
+    }
+
+    /* -----------------------------------------------------------------------
+       3. VIDEO SEEK, GOFUNDME, TIP LINE, LIGHTBOX & TELEPROMPTER
+       ----------------------------------------------------------------------- */
+    let adSkuName = 'Solo Holy Glizzy Floaty', adSkuPrice = '$149.99';
+    function selectFloatySku(name, price, btn) {
+      adSkuName = name; adSkuPrice = price;
+      btn.parentElement.querySelectorAll('.ad-sku-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('adSelectedName').textContent = name;
+      document.getElementById('adSelectedPrice').textContent = price;
+    }
+    function orderFloaty() {
+      showToast(`Praise the Lard! Satirical order placed for ${adSkuName} (${adSkuPrice}) — ships via unmarked dry-cleaning van.`);
+    }
+
+    function seekVideo(sec) {
+      const v = document.getElementById('glizzyVideo');
+      v.currentTime = sec;
+      v.play().catch(() => {});
+      showToast(`Jumped to 0:${String(Math.floor(sec)).padStart(2, '0')} in Exhibit V-01`);
+    }
+
+    let gfmRaised = 4812450, gfmDonors = 3418, tierAmt = 250, tierName = 'Emergency Silk Spot-Treatment';
+    function selectTier(amt, name, btn) {
+      tierAmt = amt; tierName = name;
+      btn.parentElement.querySelectorAll('.gfm-tier-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('selectedTierLabel').textContent = '$' + amt.toLocaleString();
+    }
+    function submitSatiricalPledge() {
+      gfmRaised += tierAmt; gfmDonors += 1;
+      document.getElementById('gfmRaisedDisplay').textContent = '$' + gfmRaised.toLocaleString();
+      document.getElementById('gfmDonorCount').textContent = gfmDonors.toLocaleString();
+      document.getElementById('gfmProgressFill').style.width = Math.min(100, (gfmRaised / 10400000) * 100).toFixed(1) + '%';
+      const item = document.createElement('div');
+      item.className = 'donor-item';
+      item.innerHTML = `<div class="donor-top"><span>Sympathetic Reader</span><span class="amt">$${tierAmt.toLocaleString()}</span></div><div class="donor-msg">“Sponsored: ${tierName}.”</div>`;
+      document.getElementById('gfmDonorList').prepend(item);
+      showToast(`Satirical pledge of $${tierAmt.toLocaleString()} logged!`);
+    }
+
+    function submitTip(e) {
+      e.preventDefault();
+      const loc = document.getElementById('tipLoc').value;
+      const details = document.getElementById('tipDetails').value.trim();
+      const bill = document.getElementById('tipBill').value.trim() || '$1,500';
+      const num = Math.floor(8910 + Math.random() * 88);
+      const card = document.createElement('div');
+      card.className = 'feed-card';
+      card.style.background = '#FEF3C7';
+      card.innerHTML = `<div class="feed-meta"><span>CLIP #${num} • ${loc}</span><strong>REDACTED • ${bill}</strong></div><p class="feed-quote"></p>`;
+      card.querySelector('p').textContent = `“${details}”`;
+      document.getElementById('tipFeed').prepend(card);
+      document.getElementById('tipDetails').value = '';
+      showToast(`Citizen Clip #${num} logged to Detective Tip Line!`);
+    }
+
+    let lbIndex = 0;
+    function openLightbox(key) {
+      const idx = GALLERY.findIndex(g => g.key === key);
+      lbIndex = idx >= 0 ? idx : 0;
+      renderLightbox();
+      document.getElementById('lightboxModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function stepLightbox(dir) {
+      lbIndex = (lbIndex + dir + GALLERY.length) % GALLERY.length;
+      renderLightbox();
+    }
+    function renderLightbox() {
+      const item = GALLERY[lbIndex];
+      document.getElementById('lbCounter').textContent = `EXHIBIT ${String(lbIndex + 1).padStart(2, '0')} / ${GALLERY.length}`;
+      document.getElementById('lbImage').src = item.src;
+      document.getElementById('lbImage').alt = item.title;
+      document.getElementById('lbTitle').textContent = item.title;
+      document.getElementById('lbDesc').textContent = item.desc;
+    }
+
+    let prompterTimer = null, prompterSpeed = 1;
+    function openPrompter() { document.getElementById('prompterModal').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closePrompter() { stopPrompterScroll(); document.getElementById('prompterModal').classList.remove('open'); document.body.style.overflow = ''; }
+    function togglePrompterScroll() {
+      if (prompterTimer) { stopPrompterScroll(); return; }
+      const vp = document.getElementById('prompterViewport');
+      document.getElementById('btnPrompterPlay').textContent = '⏸ Pause';
+      prompterTimer = setInterval(() => {
+        vp.scrollTop += prompterSpeed * 1.1;
+        if (vp.scrollTop + vp.clientHeight >= vp.scrollHeight - 4) stopPrompterScroll();
+      }, 30);
+    }
+    function stopPrompterScroll() {
+      if (prompterTimer) { clearInterval(prompterTimer); prompterTimer = null; }
+      const b = document.getElementById('btnPrompterPlay');
+      if (b) b.textContent = '▶ Auto-Scroll';
+    }
+    function setPrompterSpeed(s) {
+      prompterSpeed = s;
+      [1,2,3].forEach(n => document.getElementById('spd' + n).classList.toggle('active', n === s));
+    }
+    function resetPrompter() { stopPrompterScroll(); document.getElementById('prompterViewport').scrollTop = 0; }
+    function copyPrompterScript() {
+      const text = document.getElementById('prompterViewport').innerText;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast('Full anchor script copied!'));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progressBar').style.width = Math.max(0, Math.min(100, pct)) + '%';
+      const ids = ['act-downtown', 'act-hill', 'act-pool', 'ad-holy-glizzy', 'act-marshmallow', 'act-spy', 'act-racket', 'act-relief'];
+      let cur = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) cur = id;
+      }
+      document.querySelectorAll('.chapter-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      const lbOpen = document.getElementById('lightboxModal').classList.contains('open');
+      const pmOpen = document.getElementById('prompterModal').classList.contains('open');
+      if (e.key === 'Escape') { if (lbOpen) closeLightbox(); if (pmOpen) closePrompter(); }
+      else if (lbOpen && e.key === 'ArrowRight') stepLightbox(1);
+      else if (lbOpen && e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWall('all');
+      initUvScanner();
+      setPrompterSpeed(1);
+    });
+  </script>
+</body>
+</html>
